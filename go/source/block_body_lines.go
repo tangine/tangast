@@ -7,7 +7,7 @@ import (
 	"go/token"
 )
 
-func q4BlockBodyLines(fset *token.FileSet, block *ast.BlockStmt) int {
+func blockBodyLines(fset *token.FileSet, block *ast.BlockStmt) int {
 	start := fset.Position(block.Lbrace).Line
 	end := fset.Position(block.Rbrace).Line
 	lines := end - start - 1

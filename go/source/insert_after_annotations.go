@@ -4,8 +4,8 @@ package source
 
 import "strings"
 
-// InsertAfterAnnotations inserts a new line after the last //ff: annotation line.
-func InsertAfterAnnotations(lines []string, newLine, marker string) []string {
+// insertAfterAnnotations inserts a new line after the last annotation annotation line.
+func insertAfterAnnotations(lines []string, newLine, marker string) []string {
 	insertIdx := 0
 	for i, line := range lines {
 		trimmed := strings.TrimSpace(line)

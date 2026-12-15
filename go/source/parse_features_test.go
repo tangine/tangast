@@ -15,9 +15,9 @@ func TestParseFeatures(t *testing.T) {
 		{`[]`, 0},
 	}
 	for _, tt := range tests {
-		got := ParseFeatures(tt.input)
+		got := parseFeatures(tt.input)
 		if len(got) != tt.want {
-			t.Errorf("ParseFeatures(%q) len = %d, want %d", tt.input, len(got), tt.want)
+			t.Errorf("parseFeatures(%q) len = %d, want %d", tt.input, len(got), tt.want)
 		}
 	}
 }

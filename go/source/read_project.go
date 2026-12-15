@@ -38,12 +38,27 @@ func ReadProject(ctx toulmin.Context, b toulmin.Backing) error {
 		return fmt.Errorf("missing annotation prefix")
 	}
 
-	ignore, _ := b.Get(ctx, "ignore")
-	patterns := ParseFFIgnore(filepath.Join(root, fmt.Sprint(ignore)))
-	paths, err := WalkFiles(root, ".go", patterns)
+	ignore, err := toulmin.OptArg[string](ctx, b, "ignore")
 	if err != nil {
 		return err
 	}
+	exts, err := toulmin.OptArg[string](ctx, b, "extensions")
+	if err != nil {
+		return err
+	}
+	extensions := strings.Fields(exts)
+	var patterns []string
+	if ignore != "" {
+		patterns, err = readIgnorePatterns(filepath.Join(root, ignore))
+		if err != nil {
+			return err
+		}
+	}
+	byExt, err := walkFiles(root, append(extensions, ".go"), patterns)
+	if err != nil {
+		return err
+	}
+	paths := byExt[".go"]
 	files := make([]map[string]any, 0, len(paths))
 	for _, p := range paths {
 		f, err := tangoast.ParseFile(p, nil)
@@ -59,16 +74,12 @@ func ReadProject(ctx toulmin.Context, b toulmin.Backing) error {
 	if err := b.Set(ctx, "files", files); err != nil {
 		return err
 	}
-	exts, _ := b.Get(ctx, "extensions")
-	if exts == nil || exts == "" {
+	if exts == "" {
 		return nil
 	}
 	var groups []map[string]any
-	for _, ext := range strings.Fields(fmt.Sprint(exts)) {
-		other, err := WalkFiles(root, ext, patterns)
-		if err != nil {
-			return err
-		}
+	for _, ext := range extensions {
+		other := byExt[ext]
 		groups = append(groups, map[string]any{"files": other, "lang": "go", "ext": ext, "root": root})
 	}
 	return b.Set(ctx, "groups", groups)

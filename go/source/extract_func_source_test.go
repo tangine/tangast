@@ -3,24 +3,26 @@
 package source
 
 import (
+	"github.com/toulminhq/tangoast/go"
 	"strings"
 	"testing"
 )
 
 func TestExtractFuncSource(t *testing.T) {
+	source := func(src []byte) string { f, _ := tangoast.ParseFile("x.go", src); return string(extractFuncSource(f)) }
 	src := []byte("package x\n\nvar Y = 1\n\nfunc init() {}\n\nfunc Foo() int {\n\treturn 1\n}\n")
-	got := ExtractFuncSource("x.go", src)
+	got := source(src)
 	if !strings.HasPrefix(got, "func Foo()") || !strings.Contains(got, "return 1") {
-		t.Errorf("ExtractFuncSource = %q, want func Foo body", got)
+		t.Errorf("extractFuncSource = %q, want func Foo body", got)
 	}
 
 	noFunc := []byte("package x\n\nvar Y = 1\n")
-	if got := ExtractFuncSource("x.go", noFunc); got != "" {
-		t.Errorf("ExtractFuncSource(no func) = %q, want empty", got)
+	if got := source(noFunc); got != "" {
+		t.Errorf("extractFuncSource(no func) = %q, want empty", got)
 	}
 
 	bad := []byte("package x\n\nfunc Foo( {\n")
-	if got := ExtractFuncSource("x.go", bad); got != "" {
-		t.Errorf("ExtractFuncSource(parse error) = %q, want empty", got)
+	if got := source(bad); got != "" {
+		t.Errorf("extractFuncSource(parse error) = %q, want empty", got)
 	}
 }

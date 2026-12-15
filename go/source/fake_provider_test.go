@@ -1,5 +1,5 @@
 //ff:type feature=parse type=util
-//ff:what test: fakeProvider — a stub Provider returning a canned response/error
+//ff:what test: fakeProvider — a stub textProvider returning a canned response/error
 package source
 
 type fakeProvider struct {

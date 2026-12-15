@@ -10,7 +10,7 @@ import (
 	"net/http"
 )
 
-func (o *OllamaProvider) Generate(prompt string) (string, error) {
+func (o *ollamaProvider) Generate(prompt string) (string, error) {
 	reqBody, err := json.Marshal(ollamaRequest{Model: o.Model, Prompt: prompt, Stream: false})
 	if err != nil {
 		return "", err

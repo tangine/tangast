@@ -1,22 +1,19 @@
-//ff:func feature=parse type=util control=iteration dimension=1
-//ff:what 프로젝트 전체 SourceFile에서 func/type 이름을 수집하여 심볼 맵 반환
+//ff:func feature=parse type=util control=iteration dimension=2
+//ff:what 패키지별 호출 후보로 사용할 최상위 함수 이름을 수집한다
 package source
 
-// CollectProjectSymbols collects all func and type names from parsed SourceFiles.
-// Returns two maps: funcs[name]=pkg, types[name]=true.
-func CollectProjectSymbols(files []*snapshot) (funcs map[string]string, types map[string]bool) {
-	funcs = make(map[string]string)
-	types = make(map[string]bool)
+func collectProjectSymbols(files []*snapshot) map[string]map[string]string {
+	byPkg := make(map[string]map[string]string)
 	for _, sf := range files {
+		if sf.IsTest {
+			continue
+		}
+		if byPkg[sf.Package] == nil {
+			byPkg[sf.Package] = make(map[string]string)
+		}
 		for _, name := range sf.Funcs {
-			funcs[name] = sf.Package
-		}
-		for _, name := range sf.Methods {
-			funcs[name] = sf.Package
-		}
-		for _, name := range sf.Types {
-			types[name] = true
+			byPkg[sf.Package][name] = sf.Package
 		}
 	}
-	return funcs, types
+	return byPkg
 }

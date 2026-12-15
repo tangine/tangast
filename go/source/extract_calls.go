@@ -1,26 +1,31 @@
-//ff:func feature=parse type=util control=iteration dimension=1
-//ff:what func body에서 프로젝트 내 호출 함수를 qualified name(pkg.FuncName)으로 AST 추출
+//ff:func feature=parse type=util control=iteration dimension=2
+//ff:what 각 함수 및 메서드 선언에서 직접 호출하는 대상만 연결한다
 package source
 
 import (
-	"go/ast"
-
 	"github.com/toulminhq/tangoast/go"
+	"go/ast"
 )
 
-// ExtractCalls extracts project-internal function calls as qualified names (pkg.FuncName).
-func extractCallsForFile(sf *snapshot, modulePath string, projFuncs map[string]string) ([]string, error) {
-	file := sf
-	imports := tangoast.BuildImportMap(file.Syntax, modulePath)
-	seen := make(map[string]bool)
-
-	for _, decl := range file.Syntax.Decls {
+func extractCallsForFile(g *callGraph, sf *snapshot, modulePath string, functions map[string]string) {
+	imports := tangoast.BuildImportMap(sf.Syntax, modulePath)
+	methods := sf.Methods
+	for _, decl := range sf.Syntax.Decls {
 		fd, ok := decl.(*ast.FuncDecl)
-		if !ok || fd.Body == nil || fd.Name.Name == "init" {
+		if !ok {
 			continue
 		}
-		tangoast.CollectCallsFromFunc(fd, imports, projFuncs, sf.Package, seen)
+		name, rest := funcName(fd, methods)
+		methods = rest
+		if name == "" {
+			continue
+		}
+		caller := qualifiedName(sf.Package, name)
+		seen := make(map[string]bool)
+		tangoast.CollectCallsFromFunc(fd, imports, functions, sf.Package, seen)
+		g.Children[caller] = sortedKeys(seen)
+		for _, callee := range g.Children[caller] {
+			g.Parents[callee] = append(g.Parents[callee], caller)
+		}
 	}
-
-	return SortedKeys(seen), nil
 }

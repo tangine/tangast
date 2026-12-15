@@ -7,22 +7,22 @@ import (
 	"io"
 )
 
-// FormatChain writes chain results as human-readable text.
+// formatChain writes chain results as human-readable text.
 // metaFlags: set of requested meta fields (meta, what, why, checked). nil = no meta.
 // fileMap: func/method/type name → GoFile mapping. nil = no meta.
 // scores: result index → relevance score. nil = no scoring.
 // removed: number of results removed by rate filter. 0 = no filtering.
-func FormatChain(w io.Writer, start string, results []ChonResult, metaFlags map[string]bool, fileMap map[string]*snapshot, scores map[int]float64, removed int) {
-	startDisplay := NameFromQualified(start)
+func formatChain(w io.Writer, start string, results []chonResult, metaFlags map[string]bool, fileMap map[string]*snapshot, scores map[int]float64, removed int) {
+	startDisplay := nameFromQualified(start)
 	fmt.Fprintf(w, "%s%s\n", startDisplay, formatMeta(start, metaFlags, fileMap))
-	startPkg := PkgFromQualified(start)
+	startPkg := pkgFromQualified(start)
 	for i, r := range results {
 		scoreSuffix := ""
 		if s, ok := scores[i]; ok {
 			scoreSuffix = fmt.Sprintf(" [%.2f]", s)
 		}
-		display := NameFromQualified(r.Name)
-		if PkgFromQualified(r.Name) != startPkg {
+		display := nameFromQualified(r.Name)
+		if pkgFromQualified(r.Name) != startPkg {
 			display = r.Name
 		}
 		fmt.Fprintf(w, "  %d촌 %s: %s%s%s\n", r.Chon, r.Rel, display, formatMeta(r.Name, metaFlags, fileMap), scoreSuffix)

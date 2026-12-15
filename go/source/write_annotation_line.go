@@ -1,5 +1,5 @@
 //ff:func feature=parse type=util control=iteration dimension=1
-//ff:what 파일의 //ff: 라인을 추가/갱신/제거
+//ff:what 파일의 annotation 라인을 추가/갱신/제거
 package source
 
 import (
@@ -7,10 +7,10 @@ import (
 	"strings"
 )
 
-// WriteAnnotationLine updates or inserts a //ff:<key> line in a file.
+// writeAnnotationLine updates or inserts a annotation line in a file.
 // If value is empty, removes the existing line.
 // Returns true if the file was modified.
-func WriteAnnotationLine(path string, marker string, key string, value string) (bool, error) {
+func writeAnnotationLine(path string, marker string, key string, value string) (bool, error) {
 	data, err := os.ReadFile(path)
 	if err != nil {
 		return false, err
@@ -29,7 +29,7 @@ func WriteAnnotationLine(path string, marker string, key string, value string) (
 
 	for _, line := range lines {
 		trimmed := strings.TrimSpace(line)
-		replacement, matched := ReplaceAnnotationLine(trimmed, prefix, key, newLine, value)
+		replacement, matched := replaceAnnotationLine(trimmed, prefix, key, newLine, value)
 		if !matched {
 			result = append(result, line)
 			continue
@@ -44,7 +44,7 @@ func WriteAnnotationLine(path string, marker string, key string, value string) (
 	}
 
 	if !found && value != "" {
-		result = InsertAfterAnnotations(result, newLine, marker)
+		result = insertAfterAnnotations(result, newLine, marker)
 		modified = true
 	}
 

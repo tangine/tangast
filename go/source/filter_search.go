@@ -2,8 +2,8 @@
 //ff:what SourceFile 어노테이션에서 key=value AND 매칭 필터
 package source
 
-// FilterSearch keeps SourceFiles whose annotation matches all key=value pairs (AND).
-func FilterSearch(files []*snapshot, query map[string]string) []*snapshot {
+// filterSearch keeps SourceFiles whose annotation matches all key=value pairs (AND).
+func filterSearch(files []*snapshot, query map[string]string) []*snapshot {
 	var kept []*snapshot
 	for _, sf := range files {
 		ann := sf.Annotation

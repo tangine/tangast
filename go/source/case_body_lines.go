@@ -7,7 +7,7 @@ import (
 	"go/token"
 )
 
-func q4CaseBodyLines(fset *token.FileSet, cc *ast.CaseClause) int {
+func caseBodyLines(fset *token.FileSet, cc *ast.CaseClause) int {
 	if len(cc.Body) == 0 {
 		return 0
 	}

@@ -6,15 +6,15 @@ import (
 	"fmt"
 )
 
-// ScoreRelevance scores each chon=2+ result against the prompt using vLLM reranker.
+// scoreRelevance scores each chon=2+ result against the prompt using vLLM reranker.
 // Returns a map of result index → score.
-func ScoreRelevance(results []ChonResult, prompt string, endpoint string, modelName string, fileMap map[string]*snapshot) (map[int]float64, error) {
+func scoreRelevance(results []chonResult, prompt string, endpoint string, modelName string, fileMap map[string]*snapshot) (map[int]float64, error) {
 	scores := make(map[int]float64)
 	for i, r := range results {
 		if r.Chon <= 1 {
 			continue
 		}
-		doc := BuildScoreInput(r.Name, fileMap)
+		doc := buildScoreInput(r.Name, fileMap)
 		score, err := callVLLMScore(endpoint, modelName, prompt, doc)
 		if err != nil {
 			return nil, fmt.Errorf("score failed for %s: %w", r.Name, err)

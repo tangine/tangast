@@ -1,5 +1,5 @@
 //ff:func feature=parse type=util control=iteration dimension=1
-//ff:what .ffignore 한 줄의 끝 공백을 지우되 백슬래시로 이스케이프한 문자는 남긴다
+//ff:what ignore 한 줄의 끝 공백을 지우되 백슬래시로 이스케이프한 문자는 남긴다
 package source
 
 func trimIgnoreTrailingSpaces(line string) string {

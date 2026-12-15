@@ -8,7 +8,7 @@ import (
 )
 
 func TestBuildPrompt(t *testing.T) {
-	p := BuildPrompt("validates file structure", "func Check() {}")
+	p := buildPrompt("validates file structure", "func Check() {}")
 	if !strings.Contains(p, "validates file structure") {
 		t.Error("missing what")
 	}

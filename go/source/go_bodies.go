@@ -17,7 +17,7 @@ func goBodies(gf *snapshot, control string) (functions, blocks []map[string]any)
 			continue
 		}
 		lines := fset.Position(fd.End()).Line - fset.Position(fd.Body.Pos()).Line + 1
-		functions = append(functions, functionContext(fd.Name.Name, lines, HasBacktick(fd), control))
+		functions = append(functions, functionContext(fd.Name.Name, lines, hasBacktick(fd), control))
 		for _, stmt := range fd.Body.List {
 			blocks = appendGoBlocks(blocks, fset, fd.Name.Name, stmt)
 		}

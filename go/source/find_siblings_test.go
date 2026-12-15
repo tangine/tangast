@@ -6,8 +6,8 @@ import "testing"
 
 func TestFindSiblings(t *testing.T) {
 	g := buildTestGraph()
-	siblings := FindSiblings(g, "testdata.HelperA")
+	siblings := findSiblings(g, "testdata.HelperA")
 	if len(siblings) != 1 || siblings[0] != "testdata.HelperB" {
-		t.Errorf("FindSiblings = %v, want [testdata.HelperB]", siblings)
+		t.Errorf("findSiblings = %v, want [testdata.HelperB]", siblings)
 	}
 }

@@ -4,9 +4,9 @@ package source
 
 import "strings"
 
-// ParseMetaFlags parses a comma-separated meta flag string into a set.
+// parseMetaFlags parses a comma-separated meta flag string into a set.
 // "all" expands to meta,what,why,checked. Empty string returns nil.
-func ParseMetaFlags(raw string) map[string]bool {
+func parseMetaFlags(raw string) map[string]bool {
 	if raw == "" {
 		return nil
 	}

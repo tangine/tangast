@@ -2,9 +2,9 @@
 //ff:what feature별 func 필터링 — 어노테이션의 feature 값으로 선별
 package source
 
-// FilterByFeature returns func names whose //ff:func or //ff:type annotation control=iteration dimension=1
+// filterByFeature returns func names whose function or type annotation
 // has the given feature value.
-func FilterByFeature(files []*snapshot, feature string) []string {
+func filterByFeature(files []*snapshot, feature string) []string {
 	var result []string
 	for _, sf := range files {
 		if !hasFeature(sf, feature) {

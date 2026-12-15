@@ -6,7 +6,7 @@ import "testing"
 
 func TestInsertAfterAnnotations(t *testing.T) {
 	lines := []string{"//ff:func feature=x", "//ff:what hello", "package main", ""}
-	result := InsertAfterAnnotations(lines, "//ff:why reason", "//ff:")
+	result := insertAfterAnnotations(lines, "//ff:why reason", "//ff:")
 	if len(result) != 5 {
 		t.Fatalf("len = %d, want 5", len(result))
 	}

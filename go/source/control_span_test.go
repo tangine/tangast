@@ -28,12 +28,12 @@ func f(xs []int) {
 	stmts := fn.Body.List
 
 	// first stmt is a range loop spanning 3 lines
-	if got := q4ControlSpan(fset, stmts[0]); got != 3 {
+	if got := controlSpan(fset, stmts[0]); got != 3 {
 		t.Errorf("range span: got %d, want 3", got)
 	}
 
 	// second stmt is an assignment (not control) → 0
-	if got := q4ControlSpan(fset, stmts[1]); got != 0 {
+	if got := controlSpan(fset, stmts[1]); got != 0 {
 		t.Errorf("assign span: got %d, want 0", got)
 	}
 }

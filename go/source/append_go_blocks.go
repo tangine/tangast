@@ -24,7 +24,7 @@ func appendGoBlocks(out []map[string]any, fset *token.FileSet, name string, stmt
 	default:
 		return out
 	}
-	total := q4BlockBodyLines(fset, body)
-	inner := q4InnerControlLines(fset, body.List)
+	total := blockBodyLines(fset, body)
+	inner := innerControlLines(fset, body.List)
 	return append(out, blockContext(name, kind, fset.Position(body.Pos()).Line, total, inner, true))
 }

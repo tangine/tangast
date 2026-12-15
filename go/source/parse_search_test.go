@@ -5,12 +5,12 @@ package source
 import "testing"
 
 func TestParseSearch(t *testing.T) {
-	got := ParseSearch("feature=validate type=rule")
+	got := parseSearch("feature=validate type=rule")
 	if got["feature"] != "validate" || got["type"] != "rule" {
-		t.Errorf("ParseSearch = %v", got)
+		t.Errorf("parseSearch = %v", got)
 	}
-	empty := ParseSearch("")
+	empty := parseSearch("")
 	if len(empty) != 0 {
-		t.Errorf("ParseSearch empty = %v", empty)
+		t.Errorf("parseSearch empty = %v", empty)
 	}
 }

@@ -8,8 +8,8 @@ import (
 	"strings"
 )
 
-// HasBacktick returns true if the func contains a backtick string literal.
-func HasBacktick(fd *ast.FuncDecl) bool {
+// hasBacktick returns true if the func contains a backtick string literal.
+func hasBacktick(fd *ast.FuncDecl) bool {
 	found := false
 	ast.Inspect(fd, func(n ast.Node) bool {
 		lit, ok := n.(*ast.BasicLit)

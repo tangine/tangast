@@ -4,8 +4,8 @@ package source
 
 import "strings"
 
-// ParseFuncPairs parses "key1=val1 key2=val2" into a map.
-func ParseFuncPairs(value string) map[string]string {
+// parseFuncPairs parses "key1=val1 key2=val2" into a map.
+func parseFuncPairs(value string) map[string]string {
 	result := make(map[string]string)
 	for _, pair := range strings.Fields(value) {
 		parts := strings.SplitN(pair, "=", 2)

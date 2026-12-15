@@ -1,5 +1,5 @@
-//ff:func feature=parse type=util control=sequence
-//ff:what 디렉토리를 재귀 순회하며 지정 확장자 파일 경로 목록 반환 (.ffignore 적용)
+//ff:func feature=parse type=util control=iteration dimension=1
+//ff:what 디렉토리를 재귀 순회하며 지정 확장자 파일 경로 목록 반환 (ignore 적용)
 package source
 
 import (
@@ -8,12 +8,15 @@ import (
 	"strings"
 )
 
-// WalkFiles recursively walks a directory and returns file paths matching the given extension.
-// Skips testdata directories and paths excluded by ignorePatterns (.ffignore lines,
+// walkFiles recursively walks a directory and returns file paths matching the given extension.
+// Skips testdata directories and paths excluded by ignorePatterns (ignore lines,
 // gitignore syntax, relative to root). Excluded directories are not descended into.
-func WalkFiles(root string, ext string, ignorePatterns []string) ([]string, error) {
-	rules := compileFFIgnore(ignorePatterns)
-	var files []string
+func walkFiles(root string, extensions []string, ignorePatterns []string) (map[string][]string, error) {
+	rules := compileIgnorePatterns(ignorePatterns)
+	files := make(map[string][]string)
+	for _, ext := range extensions {
+		files[ext] = nil
+	}
 	err := filepath.Walk(root, func(path string, info os.FileInfo, err error) error {
 		if err != nil {
 			return err
@@ -24,7 +27,7 @@ func WalkFiles(root string, ext string, ignorePatterns []string) ([]string, erro
 		if info.IsDir() && info.Name() == "testdata" {
 			return filepath.SkipDir
 		}
-		if isFFIgnored(root, path, info.IsDir(), rules) {
+		if isIgnored(root, path, info.IsDir(), rules) {
 			if info.IsDir() {
 				return filepath.SkipDir
 			}
@@ -33,8 +36,10 @@ func WalkFiles(root string, ext string, ignorePatterns []string) ([]string, erro
 		if info.IsDir() {
 			return nil
 		}
-		if strings.HasSuffix(path, ext) {
-			files = append(files, path)
+		for ext := range files {
+			if strings.HasSuffix(path, ext) {
+				files[ext] = append(files[ext], path)
+			}
 		}
 		return nil
 	})

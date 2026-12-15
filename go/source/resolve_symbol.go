@@ -7,7 +7,7 @@ import (
 )
 
 func ResolveSymbol(ctx toulmin.Context, b toulmin.Backing) error {
-	graph, err := toulmin.Arg[*CallGraph](ctx, b, "graph")
+	graph, err := toulmin.Arg[*callGraph](ctx, b, "graph")
 	if err != nil {
 		return err
 	}

@@ -15,7 +15,7 @@ func TestWriteAnnotationLine(t *testing.T) {
 	// insert a new annotation line
 	p1 := filepath.Join(dir, "insert.go")
 	os.WriteFile(p1, []byte("//ff:func feature=x\n//ff:what hello\npackage annotate\n"), 0644)
-	mod, err := WriteAnnotationLine(p1, "//ff:", "why", "reason")
+	mod, err := writeAnnotationLine(p1, "//ff:", "why", "reason")
 	if err != nil || !mod {
 		t.Fatalf("insert: mod=%v err=%v", mod, err)
 	}
@@ -25,7 +25,7 @@ func TestWriteAnnotationLine(t *testing.T) {
 	}
 
 	// update an existing annotation line
-	mod, err = WriteAnnotationLine(p1, "//ff:", "why", "newreason")
+	mod, err = writeAnnotationLine(p1, "//ff:", "why", "newreason")
 	if err != nil || !mod {
 		t.Fatalf("update: mod=%v err=%v", mod, err)
 	}
@@ -35,7 +35,7 @@ func TestWriteAnnotationLine(t *testing.T) {
 	}
 
 	// removing with empty value
-	mod, err = WriteAnnotationLine(p1, "//ff:", "why", "")
+	mod, err = writeAnnotationLine(p1, "//ff:", "why", "")
 	if err != nil || !mod {
 		t.Fatalf("remove: mod=%v err=%v", mod, err)
 	}
@@ -45,13 +45,13 @@ func TestWriteAnnotationLine(t *testing.T) {
 	}
 
 	// no change when removing non-existent line
-	mod, err = WriteAnnotationLine(p1, "//ff:", "why", "")
+	mod, err = writeAnnotationLine(p1, "//ff:", "why", "")
 	if err != nil || mod {
 		t.Fatalf("noop: mod=%v err=%v", mod, err)
 	}
 
 	// error on missing file
-	if _, err := WriteAnnotationLine(filepath.Join(dir, "nope.go"), "//ff:", "why", "x"); err == nil {
+	if _, err := writeAnnotationLine(filepath.Join(dir, "nope.go"), "//ff:", "why", "x"); err == nil {
 		t.Errorf("expected error on missing file")
 	}
 }

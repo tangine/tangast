@@ -6,15 +6,15 @@ import (
 	"sort"
 )
 
-func findMatchingFuncs(g *CallGraph, target string) []string {
+func findMatchingFuncs(g *callGraph, target string) []string {
 	seen := make(map[string]bool)
 	for key := range g.Children {
-		if NameFromQualified(key) == target {
+		if nameFromQualified(key) == target {
 			seen[key] = true
 		}
 	}
 	for key := range g.Parents {
-		if NameFromQualified(key) == target {
+		if nameFromQualified(key) == target {
 			seen[key] = true
 		}
 	}

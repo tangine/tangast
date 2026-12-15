@@ -11,8 +11,8 @@ var numberedPattern = regexp.MustCompile(`^(\d+)\.\s+([\d.]+)\s*$`)
 var plainPattern = regexp.MustCompile(`^([\d.]+)\s*$`)
 var thinkPattern = regexp.MustCompile(`(?s)<think>.*?</think>`)
 
-// ParseScores parses LLM response into a score slice.
-func ParseScores(response string) []float64 {
+// parseScores parses LLM response into a score slice.
+func parseScores(response string) []float64 {
 	response = thinkPattern.ReplaceAllString(response, "")
 	response = strings.TrimSpace(response)
 	var scores []float64

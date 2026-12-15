@@ -6,6 +6,6 @@ import "github.com/toulminhq/tangoast/go"
 
 type snapshot struct {
 	*tangoast.File
-	Annotation *Annotation
+	Annotation *annotation
 	prefix     string
 }

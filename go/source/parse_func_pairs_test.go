@@ -20,9 +20,9 @@ func TestParseFuncPairs(t *testing.T) {
 		{"  spaced=ok  ", map[string]string{"spaced": "ok"}},
 	}
 	for _, c := range cases {
-		got := ParseFuncPairs(c.in)
+		got := parseFuncPairs(c.in)
 		if !reflect.DeepEqual(got, c.want) {
-			t.Errorf("ParseFuncPairs(%q) = %v, want %v", c.in, got, c.want)
+			t.Errorf("parseFuncPairs(%q) = %v, want %v", c.in, got, c.want)
 		}
 	}
 }

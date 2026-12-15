@@ -18,15 +18,15 @@ func TestParseScore(t *testing.T) {
 		{"abc", 0, true},
 	}
 	for _, tt := range tests {
-		got, err := ParseScore(tt.input)
+		got, err := parseScore(tt.input)
 		if tt.wantErr && err == nil {
-			t.Errorf("ParseScore(%q) expected error", tt.input)
+			t.Errorf("parseScore(%q) expected error", tt.input)
 		}
 		if !tt.wantErr && err != nil {
-			t.Errorf("ParseScore(%q) unexpected error: %v", tt.input, err)
+			t.Errorf("parseScore(%q) unexpected error: %v", tt.input, err)
 		}
 		if !tt.wantErr && got != tt.want {
-			t.Errorf("ParseScore(%q) = %f, want %f", tt.input, got, tt.want)
+			t.Errorf("parseScore(%q) = %f, want %f", tt.input, got, tt.want)
 		}
 	}
 }

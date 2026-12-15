@@ -7,7 +7,7 @@ import (
 	"strings"
 )
 
-func resolveTarget(g *CallGraph, target string, pkg string) (string, error) {
+func resolveTarget(g *callGraph, target string, pkg string) (string, error) {
 	if strings.Contains(target, ".") {
 		return resolveQualifiedTarget(g, target)
 	}

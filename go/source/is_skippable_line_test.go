@@ -13,8 +13,8 @@ func TestIsSkippableLine(t *testing.T) {
 		"func Foo() {}":      false,
 	}
 	for line, want := range cases {
-		if got := IsSkippableLine(line); got != want {
-			t.Errorf("IsSkippableLine(%q) = %v, want %v", line, got, want)
+		if got := isSkippableLine(line); got != want {
+			t.Errorf("isSkippableLine(%q) = %v, want %v", line, got, want)
 		}
 	}
 }

@@ -7,7 +7,7 @@ import (
 )
 
 func Trace(ctx toulmin.Context, b toulmin.Backing) error {
-	graph, err := toulmin.Arg[*CallGraph](ctx, b, "graph")
+	graph, err := toulmin.Arg[*callGraph](ctx, b, "graph")
 	if err != nil {
 		return err
 	}
@@ -22,17 +22,17 @@ func Trace(ctx toulmin.Context, b toulmin.Backing) error {
 		return err
 	}
 	pkg, _ := toulmin.OptArg[string](ctx, b, "package")
-	var rows []ChonResult
+	var rows []chonResult
 	switch {
 	case child > 0:
-		rows = TraverseDepth(graph, name, "calls", int(child))
+		rows = traverseDepth(graph, name, "calls", int(child))
 	case parent > 0:
-		rows = TraverseDepth(graph, name, "called-by", int(parent))
+		rows = traverseDepth(graph, name, "called-by", int(parent))
 	default:
-		rows = TraverseChon(graph, name, int(distance))
+		rows = traverseChon(graph, name, int(distance))
 	}
 	if pkg != "" {
-		rows = FilterByPackage(rows, pkg)
+		rows = filterByPackage(rows, pkg)
 	}
 	return b.Set(ctx, "rows", rows)
 }

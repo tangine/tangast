@@ -4,7 +4,7 @@ package source
 
 // allowedValues returns the combined allowed values from required and optional
 // for a given annotation key. Returns nil if the key is not in the codebook.
-func allowedValues(cb *Codebook, key string) []string {
+func allowedValues(cb *codebook, key string) []string {
 	var result []string
 	for name := range cb.Required[key] {
 		result = append(result, name)

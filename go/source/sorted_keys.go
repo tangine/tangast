@@ -4,8 +4,8 @@ package source
 
 import "sort"
 
-// SortedKeys returns the keys of a map[string]bool as a sorted slice.
-func SortedKeys(m map[string]bool) []string {
+// sortedKeys returns the keys of a map[string]bool as a sorted slice.
+func sortedKeys(m map[string]bool) []string {
 	var keys []string
 	for k := range m {
 		keys = append(keys, k)

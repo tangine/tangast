@@ -1,12 +1,13 @@
 //ff:func feature=parse type=util control=sequence
-//ff:what File — 파일 판정에 쓰는 언어 공통 측정값을 파일 맥락에 담는다
+//ff:what fileFacts — 파일 판정에 쓰는 언어 공통 측정값을 파일 맥락에 담는다
 package source
 
 import (
+	"go/ast"
 	"strconv"
 )
 
-func File(sf *snapshot, hasChecked bool, src []byte) map[string]any {
+func fileFacts(sf *snapshot, src []byte) map[string]any {
 	ctx := map[string]any{}
 	ctx["lang"] = "go"
 	funcs, types, methods, vars := sf.Funcs, sf.Types, sf.Methods, sf.Vars
@@ -26,7 +27,7 @@ func File(sf *snapshot, hasChecked bool, src []byte) map[string]any {
 	ann := sf.Annotation
 	ctx["annotated"] = ann != nil
 	if ann == nil {
-		ann = &Annotation{}
+		ann = &annotation{}
 	}
 	ctx["func-annotation"] = ann.Func
 	ctx["type-annotation"] = ann.Type
@@ -47,12 +48,15 @@ func File(sf *snapshot, hasChecked bool, src []byte) map[string]any {
 	ctx["last-annotation"] = last
 	saved := ann.Checked["hash"]
 	ctx["saved-hash"] = saved
-	stmts := firstFuncBodyStmts(sf.Syntax)
+	var stmts []ast.Stmt
+	if fd := firstFunc(sf.Syntax); fd != nil {
+		stmts = fd.Body.List
+	}
 	ctx["actual"] = detectFromBody(stmts)
 	ctx["has-switch"] = containsSwitch(stmts)
 	ctx["has-loop"] = containsLoop(stmts)
-	digest, err := bodyHash(sf.Path, sf.Positions, sf.Syntax, sf.Source)
+	digest, available := bodyHash(sf)
 	ctx["current-hash"] = digest
-	ctx["hash-available"] = hasChecked && err == nil
+	ctx["hash-available"] = available
 	return ctx
 }

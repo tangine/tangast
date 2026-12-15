@@ -15,15 +15,15 @@ func TestFirstFuncBodyStmts(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if stmts := firstFuncBodyStmts(f); len(stmts) != 2 {
-		t.Errorf("firstFuncBodyStmts = %d stmts, want 2", len(stmts))
+	if stmts := firstFunc(f).Body.List; len(stmts) != 2 {
+		t.Errorf("firstFunc = %d stmts, want 2", len(stmts))
 	}
 
 	noFunc, err := parser.ParseFile(fset, "y.go", "package x\n\nvar Y = 1\n", 0)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if stmts := firstFuncBodyStmts(noFunc); stmts != nil {
-		t.Errorf("firstFuncBodyStmts(no func) = %v, want nil", stmts)
+	if stmts := firstFunc(noFunc); stmts != nil {
+		t.Errorf("firstFunc(no func) = %v, want nil", stmts)
 	}
 }

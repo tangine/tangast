@@ -2,14 +2,14 @@
 //ff:what LLM으로 codebook feature를 선택하여 반환
 package source
 
-// SelectFeature asks LLM to select relevant features from codebook.
-func SelectFeature(prompt string, cb *Codebook, generate func(string) (string, error)) ([]string, error) {
-	llmPrompt := BuildFeaturePrompt(prompt, cb)
+// selectFeature asks LLM to select relevant features from codebook.
+func selectFeature(prompt string, cb *codebook, generate func(string) (string, error)) ([]string, error) {
+	llmPrompt := buildFeaturePrompt(prompt, cb)
 	resp, err := generate(llmPrompt)
 	if err != nil {
 		return nil, err
 	}
-	features := ParseFeatures(resp)
+	features := parseFeatures(resp)
 	if len(features) == 0 {
 		return nil, nil
 	}

@@ -9,8 +9,8 @@ import (
 	"strings"
 )
 
-func readAnnotation(f io.Reader, prefix string) (*Annotation, error) {
-	ann := &Annotation{
+func readAnnotation(f io.Reader, prefix string) (*annotation, error) {
+	ann := &annotation{
 		Func:    make(map[string]string),
 		Type:    make(map[string]string),
 		Checked: make(map[string]string),
@@ -21,7 +21,7 @@ func readAnnotation(f io.Reader, prefix string) (*Annotation, error) {
 	for scanner.Scan() {
 		line := strings.TrimSpace(scanner.Text())
 
-		if !strings.HasPrefix(line, prefix) && (found || !IsSkippableLine(line)) {
+		if !strings.HasPrefix(line, prefix) && (found || !isSkippableLine(line)) {
 			break
 		}
 		if !strings.HasPrefix(line, prefix) {
@@ -34,7 +34,7 @@ func readAnnotation(f io.Reader, prefix string) (*Annotation, error) {
 		if spaceIdx == -1 {
 			continue
 		}
-		ApplyAnnotationLine(ann, rest[:spaceIdx], strings.TrimSpace(rest[spaceIdx+1:]))
+		applyAnnotationLine(ann, rest[:spaceIdx], strings.TrimSpace(rest[spaceIdx+1:]))
 	}
 
 	if err := scanner.Err(); err != nil {

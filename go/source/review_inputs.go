@@ -16,8 +16,8 @@ func ReviewInputs(ctx toulmin.Context, b toulmin.Backing) error {
 		if f.IsTest || len(f.Funcs) == 0 || f.Annotation == nil {
 			continue
 		}
-		digest, err := bodyHash(f.Path, f.Positions, f.Syntax, f.Source)
-		rows = append(rows, map[string]any{"file": f, "digest": digest, "saved": f.Annotation.Checked["hash"], "available": err == nil, "what": f.Annotation.What})
+		digest, available := bodyHash(f)
+		rows = append(rows, map[string]any{"file": f, "digest": digest, "saved": f.Annotation.Checked["hash"], "available": available, "what": f.Annotation.What})
 	}
 	if err := b.Set(ctx, "items", rows); err != nil {
 		return err

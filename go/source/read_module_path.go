@@ -9,8 +9,8 @@ import (
 	"strings"
 )
 
-// ReadModulePath reads the module path from a go.mod file.
-func ReadModulePath(goModPath string) (string, error) {
+// readModulePath reads the module path from a go.mod file.
+func readModulePath(goModPath string) (string, error) {
 	f, err := os.Open(goModPath)
 	if err != nil {
 		return "", err

@@ -38,12 +38,12 @@ func f(x int) {
 	}
 
 	// first case has 2 body stmts spanning from colon to last stmt
-	if got := q4CaseBodyLines(fset, cases[0]); got != 2 {
+	if got := caseBodyLines(fset, cases[0]); got != 2 {
 		t.Errorf("case 1 body: got %d, want 2", got)
 	}
 
 	// second case empty → 0
-	if got := q4CaseBodyLines(fset, cases[1]); got != 0 {
+	if got := caseBodyLines(fset, cases[1]); got != 0 {
 		t.Errorf("empty case body: got %d, want 0", got)
 	}
 
@@ -59,7 +59,7 @@ func f(x int) {
 		Colon: colonPos,
 		Body:  []ast.Stmt{&ast.EmptyStmt{Semicolon: bodyPos}},
 	}
-	if got := q4CaseBodyLines(synFset, syn); got != 0 {
+	if got := caseBodyLines(synFset, syn); got != 0 {
 		t.Errorf("negative span: got %d, want 0", got)
 	}
 }

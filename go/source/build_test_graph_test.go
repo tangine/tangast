@@ -2,10 +2,10 @@
 //ff:what test: buildTestGraph
 package source
 
-func buildTestGraph() *CallGraph {
+func buildTestGraph() *callGraph {
 	// Caller -> HelperA, HelperB
 	// HelperA -> Leaf
-	g := &CallGraph{
+	g := &callGraph{
 		Children: map[string][]string{
 			"testdata.Caller":  {"testdata.HelperA", "testdata.HelperB"},
 			"testdata.HelperA": {"testdata.Leaf"},

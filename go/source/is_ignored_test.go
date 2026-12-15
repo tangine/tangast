@@ -8,19 +8,19 @@ import (
 )
 
 func TestIsFFIgnored(t *testing.T) {
-	rules := compileFFIgnore([]string{"*"})
+	rules := compileIgnorePatterns([]string{"*"})
 	root := filepath.Join("some", "root")
-	if isFFIgnored(root, root, true, rules) {
+	if isIgnored(root, root, true, rules) {
 		t.Error("root itself must never be ignored")
 	}
-	if !isFFIgnored(root, filepath.Join(root, "a", "b.go"), false, rules) {
+	if !isIgnored(root, filepath.Join(root, "a", "b.go"), false, rules) {
 		t.Error("expected root/a/b.go to be ignored by *")
 	}
-	anchored := compileFFIgnore([]string{"/src"})
-	if !isFFIgnored(root, filepath.Join(root, "src"), true, anchored) {
+	anchored := compileIgnorePatterns([]string{"/src"})
+	if !isIgnored(root, filepath.Join(root, "src"), true, anchored) {
 		t.Error("/src should be anchored at the walk root")
 	}
-	if isFFIgnored(root, filepath.Join(root, "a", "src"), true, anchored) {
+	if isIgnored(root, filepath.Join(root, "a", "src"), true, anchored) {
 		t.Error("/src must not match a/src")
 	}
 }

@@ -17,9 +17,9 @@ func TestSortedKeys(t *testing.T) {
 		{"empty", map[string]bool{}, nil},
 	}
 	for _, tt := range tests {
-		got := SortedKeys(tt.m)
+		got := sortedKeys(tt.m)
 		if !reflect.DeepEqual(got, tt.want) {
-			t.Errorf("SortedKeys(%s) = %v, want %v", tt.name, got, tt.want)
+			t.Errorf("sortedKeys(%s) = %v, want %v", tt.name, got, tt.want)
 		}
 	}
 }

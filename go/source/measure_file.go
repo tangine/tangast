@@ -16,7 +16,7 @@ func MeasureFile(ctx toulmin.Context, b toulmin.Backing) error {
 	if file == nil {
 		return fmt.Errorf("missing source snapshot")
 	}
-	book, err := toulmin.OptArg[*Codebook](ctx, b, "book")
+	book, err := toulmin.OptArg[*codebook](ctx, b, "book")
 	if err != nil {
 		return err
 	}
@@ -24,26 +24,31 @@ func MeasureFile(ctx toulmin.Context, b toulmin.Backing) error {
 	if err != nil {
 		return err
 	}
-	limits, err := toulmin.Arg[map[string]any](ctx, b, "thresholds")
+	limits, err := toulmin.OptArg[map[string]any](ctx, b, "thresholds")
 	if err != nil {
 		return err
 	}
-	gap, ok := limits["gap"].(int64)
-	if !ok {
-		return fmt.Errorf("MeasureFile: expected an integer gap threshold")
+	if src == nil {
+		src = file.Source
 	}
-	facts := File(file, true, src)
+	facts := fileFacts(file, src)
 	facts["limits"] = limits
-	facts["iterationLimit"] = int64(facts["dimension-number"].(int)) + gap
+	if raw, hasGap := limits["gap"]; hasGap {
+		gap, ok := raw.(int64)
+		if !ok {
+			return fmt.Errorf("MeasureFile: expected an integer gap threshold")
+		}
+		facts["iterationLimit"] = int64(facts["dimension-number"].(int)) + gap
+	}
 	functions, blocks := goBodies(file, facts["control"].(string))
-	annotations := Annotations(file, book)
+	annotations := annotations(file, book)
 	values := map[string]any{
 		"limits":            limits,
 		"facts":             facts,
 		"path":              file.Path,
 		"functions":         functions,
 		"blocks":            blocks,
-		"declarations":      Declarations(file),
+		"declarations":      declarations(file),
 		"annotation-values": annotations["annotation-values"],
 		"required-keys":     annotations["required-keys"],
 	}

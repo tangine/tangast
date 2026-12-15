@@ -6,7 +6,7 @@ import "testing"
 
 func TestCollectChon(t *testing.T) {
 	seen := map[string]bool{"a": true}
-	results := CollectChon([]string{"a", "b", "c"}, 2, "child", seen)
+	results := collectChon([]string{"a", "b", "c"}, 2, "child", seen)
 	if len(results) != 2 {
 		t.Fatalf("len = %d, want 2", len(results))
 	}

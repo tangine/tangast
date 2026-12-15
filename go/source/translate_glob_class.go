@@ -28,5 +28,5 @@ func translateGlobClass(glob string, i int) (string, int, error) {
 		b.WriteString(item)
 		j += n
 	}
-	return "", 0, errors.New("unterminated [ in .ffignore pattern")
+	return "", 0, errors.New("unterminated [ in ignore pattern")
 }

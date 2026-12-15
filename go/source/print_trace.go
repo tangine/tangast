@@ -9,7 +9,7 @@ import (
 )
 
 func PrintTrace(ctx toulmin.Context, b toulmin.Backing) error {
-	rows, err := toulmin.Arg[[]ChonResult](ctx, b, "rows")
+	rows, err := toulmin.Arg[[]chonResult](ctx, b, "rows")
 	if err != nil {
 		return err
 	}
@@ -33,13 +33,13 @@ func PrintTrace(ctx toulmin.Context, b toulmin.Backing) error {
 		rate, _ = toulmin.OptArg[float64](ctx, b, "default-rate")
 	}
 	if prompt != "" {
-		scores, err = ScoreRelevance(rows, prompt, endpoint, model, index)
+		scores, err = scoreRelevance(rows, prompt, endpoint, model, index)
 		if err != nil {
 			return err
 		}
-		rows, scores, removed = FilterByRate(rows, scores, rate)
+		rows, scores, removed = filterByRate(rows, scores, rate)
 	}
-	FormatChain(os.Stdout, name, rows, ParseMetaFlags(meta), index, scores, removed)
+	formatChain(os.Stdout, name, rows, parseMetaFlags(meta), index, scores, removed)
 	if sep {
 		fmt.Println()
 	}

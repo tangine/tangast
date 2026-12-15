@@ -9,8 +9,8 @@ import (
 	"strings"
 )
 
-// ParseScore extracts a float64 score from an LLM response string.
-func ParseScore(response string) (float64, error) {
+// parseScore extracts a float64 score from an LLM response string.
+func parseScore(response string) (float64, error) {
 	trimmed := strings.TrimSpace(response)
 	score, err := strconv.ParseFloat(trimmed, 64)
 	if err != nil {

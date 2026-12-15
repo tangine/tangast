@@ -16,7 +16,7 @@ func FeatureSymbols(ctx toulmin.Context, b toulmin.Backing) error {
 	if err != nil {
 		return err
 	}
-	names := FilterByFeature(files, key)
+	names := filterByFeature(files, key)
 	if len(names) == 0 {
 		return fmt.Errorf("no funcs found for feature=%s", key)
 	}

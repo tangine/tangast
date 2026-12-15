@@ -6,7 +6,7 @@ import "testing"
 
 func TestBookKeys(t *testing.T) {
 	source := "required:\n  feature:\n    # ignore\n    x: a\n    y: b\n    x: c\n    x: d\n\n  type:\n    x: e\n"
-	rows := Book(nil, source)["occurrences"]
+	rows := bookFacts(nil, source)["occurrences"]
 	if len(rows) != 5 {
 		t.Fatalf("got %d occurrences", len(rows))
 	}

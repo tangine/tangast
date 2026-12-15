@@ -1,13 +1,15 @@
 //ff:func feature=parse type=util control=sequence
-//ff:what SourceFile에서 대표 func/method 이름을 추출
+//ff:what 구문 트리 순서대로 측정한 메서드명 또는 일반 함수명을 꺼낸다
 package source
 
-func funcName(sf *snapshot) string {
-	if len(sf.Funcs) > 0 {
-		return sf.Funcs[0]
+import "go/ast"
+
+func funcName(fd *ast.FuncDecl, methods []string) (string, []string) {
+	if fd.Recv != nil {
+		return methods[0], methods[1:]
 	}
-	if len(sf.Methods) > 0 {
-		return sf.Methods[0]
+	if fd.Name.Name == "init" {
+		return "", methods
 	}
-	return ""
+	return fd.Name.Name, methods
 }

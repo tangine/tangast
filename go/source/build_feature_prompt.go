@@ -6,8 +6,8 @@ import (
 	"encoding/json"
 )
 
-// BuildFeaturePrompt creates a prompt for LLM to select relevant features.
-func BuildFeaturePrompt(prompt string, cb *Codebook) string {
+// buildFeaturePrompt creates a prompt for LLM to select relevant features.
+func buildFeaturePrompt(prompt string, cb *codebook) string {
 	features := cb.Required["feature"]
 	req := map[string]interface{}{
 		"task":     "Select the 1~2 most relevant features for the user question. ONLY use values from the feature list. Pick 1 if obvious, 2 if the task spans multiple areas.",

@@ -13,9 +13,14 @@ Consumers choose which declarations to inspect, parse tool-specific annotations 
 
 ## TANGO source actions
 
-Use `tangostd/source` in a TANGO document. The Go generator imports `github.com/toulminhq/tangoast/go/source`.
-`ReadProject` collects immutable Go source snapshots for the supplied annotation prefix and ignore file.
-`ReadBook` reads an annotation vocabulary. `MeasureFile` exposes file, declaration, annotation and control-flow observations.
-`CallGraphOf`, `ResolveSymbol`, `FeatureSymbols` and `Trace` support call traversal.
-`SelectSources`, `RankSources` and `ScoreSummary` can send source or annotations to the selected model endpoint.
-`RecordScore` writes a signature only for an explicitly accepted result. The calling TANGO document defines acceptance and diagnostic thresholds.
+Use `tangostd/source` in a TANGO document. The Go generator imports `github.com/toulminhq/tangoast/go/source`. The public Go entry points are `Funcs` and its 16 actions. Pass opaque results between actions unchanged.
+
+| Actions | Contract |
+| --- | --- |
+| `ReadProject` | Supply `request.root` (defaults to the working directory) and `prefix`. The root must contain `go.mod`. Optional `marker` requires an additional file. Optional `ignore` selects a gitignore-style file. Missing ignore files are allowed. A single walk gathers Go snapshots and paths matching space-separated `extensions` in the order requested. Symlinks and `testdata` directories are skipped. |
+| `ReadBook`, `MeasureFile` | Read a vocabulary and measure a snapshot. Pass the `parsed` field of a project row as `file`. Source bytes default to the snapshot. Optional `thresholds` are returned as `limits`. A supplied integer `gap` also produces `facts.iterationLimit`. Decisions remain in the caller. |
+| `CallGraphOf`, `ResolveSymbol`, `FeatureSymbols`, `Trace`, `PrintTrace` | Trace calls per declaration, including methods. The graph omits tests and package initializers. Package names and syntax provide candidate edges. `PrintTrace` can send summaries to a reranker when given a prompt. |
+| `SelectSources`, `RankSources`, `PrintSources` | Filter by tags or select features using the model. Rank summaries or function bodies at the supplied rate. |
+| `EnsureModel`, `ReviewInputs`, `ScoreSummary`, `RecordScore`, `PrintScores` | Prepare a model and review summaries. Review hashes and body ranking use the same snapshot of the first non-init function with a body. `RecordScore` writes a signature only after explicit acceptance and checks that the source still matches. |
+
+Model actions may send source text, metadata or prompts to the configured endpoint. The parsing and measurement actions work locally.

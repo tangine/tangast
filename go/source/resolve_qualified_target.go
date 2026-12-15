@@ -6,7 +6,7 @@ import (
 	"fmt"
 )
 
-func resolveQualifiedTarget(g *CallGraph, target string) (string, error) {
+func resolveQualifiedTarget(g *callGraph, target string) (string, error) {
 	if _, ok := g.Children[target]; ok {
 		return target, nil
 	}

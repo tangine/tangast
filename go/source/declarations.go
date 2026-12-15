@@ -2,12 +2,10 @@
 //ff:what 함수와 타입 목록을 대응하는 어노테이션과 짝지어 같은 질문에 전달한다
 package source
 
-import ()
-
-func Declarations(sf *snapshot) []map[string]any {
+func declarations(sf *snapshot) []map[string]any {
 	ann := sf.Annotation
 	if ann == nil {
-		ann = &Annotation{}
+		ann = &annotation{}
 	}
 	var out []map[string]any
 	for _, d := range []struct {

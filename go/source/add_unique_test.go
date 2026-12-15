@@ -7,7 +7,7 @@ import "testing"
 func TestAddUnique(t *testing.T) {
 	seen := map[string]bool{"a": true}
 	var result []string
-	AddUnique([]string{"a", "b", "c", "b"}, seen, &result)
+	addUnique([]string{"a", "b", "c", "b"}, seen, &result)
 	if len(result) != 2 {
 		t.Fatalf("len = %d, want 2", len(result))
 	}

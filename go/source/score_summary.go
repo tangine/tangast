@@ -14,17 +14,17 @@ func ScoreSummary(ctx toulmin.Context, b toulmin.Backing) error {
 		return err
 	}
 	f, ok := row["file"].(*snapshot)
-	if !ok {
+	if !ok || f == nil || f.Annotation == nil {
 		return fmt.Errorf("missing snapshot")
 	}
 	endpoint, _ := toulmin.OptArg[string](ctx, b, "endpoint")
 	model, _ := toulmin.OptArg[string](ctx, b, "model")
 	kind, _ := toulmin.OptArg[string](ctx, b, "provider")
-	provider, err := NewProvider(kind, endpoint, model)
+	provider, err := newProvider(kind, endpoint, model)
 	if err != nil {
 		return err
 	}
-	score, err := VerifyWhat(provider, f.Annotation.What, ExtractFuncSource(f.Path, f.Source))
+	score, err := verifyWhat(provider, f.Annotation.What, string(extractFuncSource(f.File)))
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "[ERROR] %s: %v\n", f.Path, err)
 		score = -1

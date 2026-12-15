@@ -7,7 +7,7 @@ import (
 	"slices"
 )
 
-func Annotations(sf *snapshot, cb *Codebook) map[string][]map[string]any {
+func annotations(sf *snapshot, cb *codebook) map[string][]map[string]any {
 	out := map[string][]map[string]any{"annotation-values": nil, "required-keys": nil}
 	if cb == nil || sf == nil || sf.Annotation == nil {
 		return out

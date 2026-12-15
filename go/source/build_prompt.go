@@ -4,8 +4,8 @@ package source
 
 import "fmt"
 
-// BuildPrompt creates a prompt for LLM verification of what-body match.
-func BuildPrompt(what string, body string) string {
+// buildPrompt creates a prompt for LLM verification of what-body match.
+func buildPrompt(what string, body string) string {
 	return fmt.Sprintf(`You are a code reviewer. Rate how accurately the description matches the Go function.
 
 Description: %s

@@ -5,7 +5,7 @@ package source
 import "testing"
 
 func TestFilterByRate(t *testing.T) {
-	results := []ChonResult{
+	results := []chonResult{
 		{Name: "A", Chon: 1}, // kept unconditionally
 		{Name: "B", Chon: 2}, // score above rate → kept
 		{Name: "C", Chon: 2}, // score below rate → removed
@@ -15,7 +15,7 @@ func TestFilterByRate(t *testing.T) {
 		1: 0.9,
 		2: 0.1,
 	}
-	kept, keptScores, removed := FilterByRate(results, scores, 0.5)
+	kept, keptScores, removed := filterByRate(results, scores, 0.5)
 
 	if len(kept) != 2 {
 		t.Fatalf("kept = %v, want 2 items", kept)

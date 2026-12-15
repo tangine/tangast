@@ -1,38 +1,13 @@
 //ff:func feature=parse type=util control=iteration dimension=1
-//ff:what 프로젝트 전체 호출 그래프를 양방향으로 구성
+//ff:what 파일별 호출 정보를 양방향 그래프에 수집한다
 package source
 
-import (
-	"fmt"
-	"os"
-)
-
-// BuildCallGraph builds a bidirectional call graph from parsed Go files.
-func BuildCallGraph(files []*snapshot, modulePath string, projFuncs map[string]string) *CallGraph {
-	g := &CallGraph{
-		Children: make(map[string][]string),
-		Parents:  make(map[string][]string),
-	}
-
+func buildCallGraph(files []*snapshot, modulePath string, functions map[string]map[string]string) *callGraph {
+	g := &callGraph{Children: map[string][]string{}, Parents: map[string][]string{}}
 	for _, sf := range files {
-		if sf.IsTest {
-			continue
-		}
-		name := funcName(sf)
-		if name == "" {
-			continue
-		}
-		caller := qualifiedName(sf.Package, name)
-		calls, err := extractCallsForFile(sf, modulePath, projFuncs)
-		if err != nil {
-			fmt.Fprintf(os.Stderr, "[WARN] %s: extract calls failed: %v\n", sf.Path, err)
-			continue
-		}
-		g.Children[caller] = calls
-		for _, callee := range calls {
-			g.Parents[callee] = append(g.Parents[callee], caller)
+		if !sf.IsTest {
+			extractCallsForFile(g, sf, modulePath, functions[sf.Package])
 		}
 	}
-
 	return g
 }

@@ -15,9 +15,9 @@ func TestParseScores(t *testing.T) {
 		{"not a score", 0},
 	}
 	for _, tt := range tests {
-		got := ParseScores(tt.input)
+		got := parseScores(tt.input)
 		if len(got) != tt.want {
-			t.Errorf("ParseScores(%q) len = %d, want %d", tt.input, len(got), tt.want)
+			t.Errorf("parseScores(%q) len = %d, want %d", tt.input, len(got), tt.want)
 		}
 	}
 }

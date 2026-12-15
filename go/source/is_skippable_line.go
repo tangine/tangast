@@ -4,8 +4,8 @@ package source
 
 import "strings"
 
-// IsSkippableLine returns true if the line should be skipped during annotation parsing
+// isSkippableLine returns true if the line should be skipped during annotation parsing
 // (empty lines, regular comments, package declarations).
-func IsSkippableLine(line string) bool {
+func isSkippableLine(line string) bool {
 	return line == "" || strings.HasPrefix(line, "//") || strings.HasPrefix(line, "package ")
 }

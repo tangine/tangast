@@ -57,7 +57,7 @@ func RecordScore(ctx toulmin.Context, b toulmin.Backing) error {
 	if !bytes.Equal(f.Source, current) {
 		return fmt.Errorf("%s: source changed during review", f.Path)
 	}
-	_, err = WriteAnnotationLine(f.Path, f.prefix, tag, fmt.Sprintf("llm=%s hash=%s", model, row["digest"]))
+	_, err = writeAnnotationLine(f.Path, f.prefix, tag, fmt.Sprintf("llm=%s hash=%s", model, row["digest"]))
 	if err != nil {
 		return err
 	}

@@ -7,9 +7,9 @@ import (
 	"slices"
 )
 
-// Book measures the parsed codebook and the original YAML independently.
+// bookFacts measures the parsed codebook and the original YAML independently.
 // Raw key occurrences survive even when there is no parsed codebook.
-func Book(cb *Codebook, source string) map[string][]map[string]any {
+func bookFacts(cb *codebook, source string) map[string][]map[string]any {
 	out := map[string][]map[string]any{"required": nil, "occurrences": bookKeys(source), "values": nil, "descriptions": nil}
 	if cb == nil {
 		return out

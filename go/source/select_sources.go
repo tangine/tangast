@@ -13,7 +13,7 @@ func SelectSources(ctx toulmin.Context, b toulmin.Backing) error {
 	if err != nil {
 		return err
 	}
-	book, err := toulmin.Arg[*Codebook](ctx, b, "book")
+	book, err := toulmin.Arg[*codebook](ctx, b, "book")
 	if err != nil || book == nil {
 		return fmt.Errorf("invalid codebook")
 	}
@@ -21,16 +21,16 @@ func SelectSources(ctx toulmin.Context, b toulmin.Backing) error {
 	search, _ := toulmin.OptArg[string](ctx, b, "search")
 	endpoint, _ := toulmin.OptArg[string](ctx, b, "endpoint")
 	model, _ := toulmin.OptArg[string](ctx, b, "model")
-	s := &selection{prompt: prompt, provider: &OllamaProvider{Endpoint: endpoint, Model: model}}
+	s := &selection{prompt: prompt, provider: &ollamaProvider{Endpoint: endpoint, Model: model}}
 	if search != "" {
-		s.files = FilterSearch(files, ParseSearch(search))
+		s.files = filterSearch(files, parseSearch(search))
 		fmt.Printf("[1/4] search filter: %s → %d files\n[2/4] (skipped — direct search)\n", search, len(s.files))
 	} else {
-		features, err := SelectFeature(prompt, book, s.provider.Generate)
+		features, err := selectFeature(prompt, book, s.provider.Generate)
 		if err != nil {
 			return err
 		}
-		s.files = FilterFeature(files, features)
+		s.files = filterFeature(files, features)
 		fmt.Printf("[1/4] feature selection: %s (LLM)\n[2/4] feature filter: %d → %d\n", strings.Join(features, ", "), len(files), len(s.files))
 	}
 	return b.Set(ctx, "selection", s)

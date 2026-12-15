@@ -30,12 +30,12 @@ func f(xs []int) {
 	fn := file.Decls[0].(*ast.FuncDecl)
 
 	// range loop (3 lines) + if (3 lines) = 6, assignments contribute 0
-	if got := q4InnerControlLines(fset, fn.Body.List); got != 6 {
+	if got := innerControlLines(fset, fn.Body.List); got != 6 {
 		t.Errorf("inner control lines: got %d, want 6", got)
 	}
 
 	// empty stmt list → 0
-	if got := q4InnerControlLines(fset, nil); got != 0 {
+	if got := innerControlLines(fset, nil); got != 0 {
 		t.Errorf("empty: got %d, want 0", got)
 	}
 }

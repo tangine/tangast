@@ -2,7 +2,7 @@
 //ff:what 단방향 깊이 탐색의 재귀 헬퍼
 package source
 
-func traverseDepthRecur(g *CallGraph, current string, direction string, depth int, maxDepth int, seen map[string]bool, results *[]ChonResult) {
+func traverseDepthRecur(g *callGraph, current string, direction string, depth int, maxDepth int, seen map[string]bool, results *[]chonResult) {
 	if depth >= maxDepth {
 		return
 	}
@@ -23,7 +23,7 @@ func traverseDepthRecur(g *CallGraph, current string, direction string, depth in
 			continue
 		}
 		seen[next] = true
-		*results = append(*results, ChonResult{next, depth + 1, direction})
+		*results = append(*results, chonResult{next, depth + 1, direction})
 		traverseDepthRecur(g, next, direction, depth+1, maxDepth, seen, results)
 	}
 }

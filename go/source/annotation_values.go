@@ -7,7 +7,7 @@ import (
 	"slices"
 )
 
-func annotationValues(meta map[string]string, cb *Codebook) []map[string]any {
+func annotationValues(meta map[string]string, cb *codebook) []map[string]any {
 	var out []map[string]any
 	for _, key := range slices.Sorted(maps.Keys(meta)) {
 		allowed := allowedValues(cb, key)

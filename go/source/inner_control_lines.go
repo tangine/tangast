@@ -7,10 +7,10 @@ import (
 	"go/token"
 )
 
-func q4InnerControlLines(fset *token.FileSet, stmts []ast.Stmt) int {
+func innerControlLines(fset *token.FileSet, stmts []ast.Stmt) int {
 	total := 0
 	for _, stmt := range stmts {
-		total += q4ControlSpan(fset, stmt)
+		total += controlSpan(fset, stmt)
 	}
 	return total
 }

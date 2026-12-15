@@ -15,9 +15,9 @@ func TestNameFromQualified(t *testing.T) {
 		{"", ""},
 	}
 	for _, tt := range tests {
-		got := NameFromQualified(tt.input)
+		got := nameFromQualified(tt.input)
 		if got != tt.want {
-			t.Errorf("NameFromQualified(%q) = %q, want %q", tt.input, got, tt.want)
+			t.Errorf("nameFromQualified(%q) = %q, want %q", tt.input, got, tt.want)
 		}
 	}
 }

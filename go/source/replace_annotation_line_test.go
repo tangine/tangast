@@ -22,7 +22,7 @@ func TestReplaceAnnotationLine(t *testing.T) {
 		{"non-annotation", "package main", "//ff:what ", "what", "//ff:what x", "x", "package main", false},
 	}
 	for _, tt := range tests {
-		rep, ok := ReplaceAnnotationLine(tt.trimmed, tt.prefix, tt.key, tt.newLine, tt.value)
+		rep, ok := replaceAnnotationLine(tt.trimmed, tt.prefix, tt.key, tt.newLine, tt.value)
 		if rep != tt.wantRep || ok != tt.wantOK {
 			t.Errorf("%s: got (%q, %v), want (%q, %v)", tt.name, rep, ok, tt.wantRep, tt.wantOK)
 		}

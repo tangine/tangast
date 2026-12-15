@@ -7,7 +7,7 @@ import (
 )
 
 func TestReadModulePath_Missing(t *testing.T) {
-	_, err := ReadModulePath("/nonexistent/go.mod")
+	_, err := readModulePath("/nonexistent/go.mod")
 	if err == nil {
 		t.Error("expected error for nonexistent go.mod")
 	}

@@ -5,7 +5,7 @@ package source
 import "testing"
 
 func TestCountChon2Plus(t *testing.T) {
-	results := []ChonResult{
+	results := []chonResult{
 		{"a", 1, "child"},
 		{"b", 2, "grandchild"},
 		{"c", 3, "grandchild"},

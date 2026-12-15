@@ -8,7 +8,7 @@ import (
 )
 
 // metaPairs returns key=value strings from the Func or Type annotation map.
-func metaPairs(ann *Annotation) []string {
+func metaPairs(ann *annotation) []string {
 	m := ann.Func
 	if len(m) == 0 {
 		m = ann.Type

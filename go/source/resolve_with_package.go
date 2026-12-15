@@ -9,7 +9,7 @@ import (
 
 func resolveWithPackage(matches []string, target string, pkg string) (string, error) {
 	for _, m := range matches {
-		if PkgFromQualified(m) == pkg {
+		if pkgFromQualified(m) == pkg {
 			return m, nil
 		}
 	}

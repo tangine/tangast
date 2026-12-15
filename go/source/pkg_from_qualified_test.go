@@ -15,9 +15,9 @@ func TestPkgFromQualified(t *testing.T) {
 		{"", ""},
 	}
 	for _, tt := range tests {
-		got := PkgFromQualified(tt.input)
+		got := pkgFromQualified(tt.input)
 		if got != tt.want {
-			t.Errorf("PkgFromQualified(%q) = %q, want %q", tt.input, got, tt.want)
+			t.Errorf("pkgFromQualified(%q) = %q, want %q", tt.input, got, tt.want)
 		}
 	}
 }

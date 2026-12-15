@@ -8,16 +8,16 @@ import (
 )
 
 func TestParseMetaFlags(t *testing.T) {
-	if got := ParseMetaFlags(""); got != nil {
+	if got := parseMetaFlags(""); got != nil {
 		t.Errorf("empty should be nil, got %v", got)
 	}
 
 	all := map[string]bool{"meta": true, "what": true, "why": true, "checked": true}
-	if got := ParseMetaFlags("all"); !reflect.DeepEqual(got, all) {
+	if got := parseMetaFlags("all"); !reflect.DeepEqual(got, all) {
 		t.Errorf("all = %v", got)
 	}
 
-	got := ParseMetaFlags("what, why")
+	got := parseMetaFlags("what, why")
 	want := map[string]bool{"what": true, "why": true}
 	if !reflect.DeepEqual(got, want) {
 		t.Errorf("csv = %v, want %v", got, want)

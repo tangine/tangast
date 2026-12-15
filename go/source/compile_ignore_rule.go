@@ -1,5 +1,5 @@
 //ff:func feature=parse type=util control=sequence
-//ff:what .ffignore 패턴 한 줄을 ignoreRule로 컴파일 (! 부정, 끝 / 디렉토리 전용, 앞·중간 / 루트 고정)
+//ff:what ignore 패턴 한 줄을 ignoreRule로 컴파일 (! 부정, 끝 / 디렉토리 전용, 앞·중간 / 루트 고정)
 package source
 
 // Adapted from github.com/boyter/gocodewalker v1.5.1 go-gitignore (fork of github.com/denormal/go-gitignore), MIT License, Copyright (c) 2016 Denormal Limited.

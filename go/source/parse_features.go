@@ -7,8 +7,8 @@ import (
 	"strings"
 )
 
-// ParseFeatures parses LLM response containing a JSON array of feature strings.
-func ParseFeatures(response string) []string {
+// parseFeatures parses LLM response containing a JSON array of feature strings.
+func parseFeatures(response string) []string {
 	response = strings.TrimSpace(response)
 	if idx := strings.Index(response, "["); idx >= 0 {
 		response = response[idx:]

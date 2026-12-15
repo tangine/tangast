@@ -26,7 +26,7 @@ func f() {
 	fn := file.Decls[0].(*ast.FuncDecl)
 
 	// body has 4 inner lines between braces
-	if got := q4BlockBodyLines(fset, fn.Body); got != 4 {
+	if got := blockBodyLines(fset, fn.Body); got != 4 {
 		t.Errorf("body lines: got %d, want 4", got)
 	}
 
@@ -38,7 +38,7 @@ func f() {
 		t.Fatalf("parse empty: %v", err)
 	}
 	g := file2.Decls[0].(*ast.FuncDecl)
-	if got := q4BlockBodyLines(fset2, g.Body); got != 0 {
+	if got := blockBodyLines(fset2, g.Body); got != 0 {
 		t.Errorf("empty body: got %d, want 0", got)
 	}
 }

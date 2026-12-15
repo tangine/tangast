@@ -13,5 +13,5 @@ func EnsureModel(ctx toulmin.Context, b toulmin.Backing) error {
 	if err != nil {
 		return err
 	}
-	return CheckModel(endpoint, model)
+	return checkModel(endpoint, model)
 }

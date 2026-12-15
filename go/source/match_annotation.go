@@ -3,7 +3,7 @@
 package source
 
 // matchAnnotation returns true if all query key=value pairs match the annotation.
-func matchAnnotation(ann *Annotation, query map[string]string) bool {
+func matchAnnotation(ann *annotation, query map[string]string) bool {
 	for k, v := range query {
 		funcVal := ann.Func[k]
 		typeVal := ann.Type[k]

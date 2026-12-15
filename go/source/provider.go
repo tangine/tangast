@@ -2,7 +2,7 @@
 //ff:what LLM API 제공자의 인터페이스 정의
 package source
 
-// Provider is the interface for LLM API providers.
-type Provider interface {
+// textProvider is the interface for LLM API providers.
+type textProvider interface {
 	Generate(prompt string) (string, error)
 }

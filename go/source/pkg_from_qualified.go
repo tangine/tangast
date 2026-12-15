@@ -4,8 +4,8 @@ package source
 
 import "strings"
 
-// PkgFromQualified extracts the package name from a qualified name (pkg.FuncName).
-func PkgFromQualified(qname string) string {
+// pkgFromQualified extracts the package name from a qualified name (pkg.FuncName).
+func pkgFromQualified(qname string) string {
 	if i := strings.LastIndex(qname, "."); i >= 0 {
 		return qname[:i]
 	}

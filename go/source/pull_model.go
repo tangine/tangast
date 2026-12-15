@@ -10,8 +10,8 @@ import (
 	"net/http"
 )
 
-// PullModel pulls a model from the ollama endpoint.
-func PullModel(endpoint, model string) error {
+// pullModel pulls a model from the ollama endpoint.
+func pullModel(endpoint, model string) error {
 	fmt.Printf("Pulling %s...\n", model)
 	reqBody, err := json.Marshal(map[string]interface{}{"name": model, "stream": false})
 	if err != nil {

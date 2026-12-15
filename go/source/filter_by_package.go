@@ -2,11 +2,11 @@
 //ff:what package별 chain 결과 필터링 — qualified name에서 패키지를 추출하여 선별
 package source
 
-// FilterByPackage keeps only results whose qualified name has the given package prefix.
-func FilterByPackage(results []ChonResult, pkg string) []ChonResult {
-	var filtered []ChonResult
+// filterByPackage keeps only results whose qualified name has the given package prefix.
+func filterByPackage(results []chonResult, pkg string) []chonResult {
+	var filtered []chonResult
 	for _, r := range results {
-		if PkgFromQualified(r.Name) == pkg {
+		if pkgFromQualified(r.Name) == pkg {
 			filtered = append(filtered, r)
 		}
 	}

@@ -7,8 +7,8 @@ import (
 	"io"
 )
 
-// FormatResult writes the final context pipeline results.
-func FormatResult(w io.Writer, files []*snapshot, scores map[int]float64) {
+// formatResult writes the final context pipeline results.
+func formatResult(w io.Writer, files []*snapshot, scores map[int]float64) {
 	fmt.Fprintln(w, "\nResults:")
 	for i, sf := range files {
 		name := symbolName(sf)

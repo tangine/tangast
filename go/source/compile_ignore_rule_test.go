@@ -18,7 +18,7 @@ func TestCompileIgnoreRule(t *testing.T) {
 	if len(rule.segs) != 2 || rule.segs[0] != nil {
 		t.Errorf("unanchored pattern should get a leading **: %+v", rule)
 	}
-	if got := compileFFIgnore([]string{"[abc", "*.go"}); len(got) != 1 {
-		t.Errorf("compileFFIgnore should drop invalid patterns, got %d rules", len(got))
+	if got := compileIgnorePatterns([]string{"[abc", "*.go"}); len(got) != 1 {
+		t.Errorf("compileIgnorePatterns should drop invalid patterns, got %d rules", len(got))
 	}
 }

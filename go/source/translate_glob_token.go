@@ -18,7 +18,7 @@ func translateGlobToken(glob string, i int) (string, int, error) {
 		return translateGlobClass(glob, i)
 	case '\\':
 		if i+1 >= len(glob) {
-			return "", 0, errors.New("trailing backslash in .ffignore pattern")
+			return "", 0, errors.New("trailing backslash in ignore pattern")
 		}
 		r, n := utf8.DecodeRuneInString(glob[i+1:])
 		return regexp.QuoteMeta(string(r)), 1 + n, nil

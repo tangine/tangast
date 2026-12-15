@@ -10,7 +10,7 @@ import (
 
 func TestParseFFIgnore(t *testing.T) {
 	// non-existent file → nil
-	if got := ParseFFIgnore(filepath.Join(t.TempDir(), "nope")); got != nil {
+	if got, err := readIgnorePatterns(filepath.Join(t.TempDir(), "nope")); err != nil || got != nil {
 		t.Errorf("missing file: want nil, got %v", got)
 	}
 
@@ -20,7 +20,10 @@ func TestParseFFIgnore(t *testing.T) {
 	if err := os.WriteFile(path, []byte("# comment\n\nvendor/\n*.tmp\n"), 0644); err != nil {
 		t.Fatal(err)
 	}
-	patterns := ParseFFIgnore(path)
+	patterns, err := readIgnorePatterns(path)
+	if err != nil {
+		t.Fatal(err)
+	}
 	if len(patterns) != 2 || patterns[0] != "vendor/" || patterns[1] != "*.tmp" {
 		t.Errorf("patterns = %v, want [vendor/ *.tmp]", patterns)
 	}

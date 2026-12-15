@@ -12,6 +12,6 @@ func PrintSources(ctx toulmin.Context, b toulmin.Backing) error {
 	if err != nil {
 		return err
 	}
-	FormatResult(os.Stdout, s.files, s.scores)
+	formatResult(os.Stdout, s.files, s.scores)
 	return nil
 }

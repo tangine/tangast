@@ -13,13 +13,13 @@ func CallGraphOf(ctx toulmin.Context, b toulmin.Backing) error {
 		return err
 	}
 	root, _ := toulmin.OptArg[string](ctx, b, "root")
-	mod, err := ReadModulePath(filepath.Join(root, "go.mod"))
+	mod, err := readModulePath(filepath.Join(root, "go.mod"))
 	if err != nil {
 		return err
 	}
-	syms, _ := CollectProjectSymbols(files)
-	if err := b.Set(ctx, "graph", BuildCallGraph(files, mod, syms)); err != nil {
+	syms := collectProjectSymbols(files)
+	if err := b.Set(ctx, "graph", buildCallGraph(files, mod, syms)); err != nil {
 		return err
 	}
-	return b.Set(ctx, "index", BuildFuncFileMap(files))
+	return b.Set(ctx, "index", buildFuncFileMap(files))
 }

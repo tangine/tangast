@@ -27,7 +27,7 @@ func ReadBook(ctx toulmin.Context, b toulmin.Backing) error {
 	if err != nil {
 		return err
 	}
-	book := new(Codebook)
+	book := new(codebook)
 	if err := yaml.Unmarshal(raw, book); err != nil {
 		if !duplicateKey(string(raw)) {
 			return err
@@ -38,7 +38,7 @@ func ReadBook(ctx toulmin.Context, b toulmin.Backing) error {
 		return err
 	}
 
-	for k, v := range Book(book, string(raw)) {
+	for k, v := range bookFacts(book, string(raw)) {
 		if err := b.Set(ctx, k, v); err != nil {
 			return err
 		}

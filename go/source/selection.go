@@ -5,6 +5,6 @@ package source
 type selection struct {
 	files    []*snapshot
 	scores   map[int]float64
-	provider Provider
+	provider textProvider
 	prompt   string
 }

@@ -7,7 +7,7 @@ import (
 	"go/token"
 )
 
-func q4ControlSpan(fset *token.FileSet, stmt ast.Stmt) int {
+func controlSpan(fset *token.FileSet, stmt ast.Stmt) int {
 	switch stmt.(type) {
 	case *ast.IfStmt, *ast.ForStmt, *ast.RangeStmt, *ast.SwitchStmt, *ast.TypeSwitchStmt:
 		start := fset.Position(stmt.Pos()).Line

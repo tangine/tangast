@@ -4,8 +4,8 @@ package source
 
 import "strings"
 
-// ParseSearch parses "feature=X ssot=Y" into a map.
-func ParseSearch(search string) map[string]string {
+// parseSearch parses "feature=X ssot=Y" into a map.
+func parseSearch(search string) map[string]string {
 	result := make(map[string]string)
 	for _, pair := range strings.Fields(search) {
 		parts := strings.SplitN(pair, "=", 2)

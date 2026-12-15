@@ -9,10 +9,10 @@ import (
 	"strings"
 )
 
-// CheckModel verifies the model exists on the ollama endpoint.
+// checkModel verifies the model exists on the ollama endpoint.
 // If not found, prompts the user to pull it. Returns error if user declines or pull fails.
-func CheckModel(endpoint, model string) error {
-	if ModelExists(endpoint, model) {
+func checkModel(endpoint, model string) error {
+	if modelExists(endpoint, model) {
 		return nil
 	}
 
@@ -26,5 +26,5 @@ func CheckModel(endpoint, model string) error {
 		return fmt.Errorf("model %s not available", model)
 	}
 
-	return PullModel(endpoint, model)
+	return pullModel(endpoint, model)
 }

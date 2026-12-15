@@ -9,8 +9,8 @@ import (
 	"strings"
 )
 
-// ModelExists checks if the given model is available on the ollama endpoint.
-func ModelExists(endpoint, model string) bool {
+// modelExists checks if the given model is available on the ollama endpoint.
+func modelExists(endpoint, model string) bool {
 	resp, err := http.Get(endpoint + "/api/tags")
 	if err != nil {
 		return false

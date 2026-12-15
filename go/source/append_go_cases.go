@@ -13,8 +13,8 @@ func appendGoCases(out []map[string]any, fset *token.FileSet, name string, body 
 		if !ok {
 			continue
 		}
-		total := q4CaseBodyLines(fset, cc)
-		inner := q4InnerControlLines(fset, cc.Body)
+		total := caseBodyLines(fset, cc)
+		inner := innerControlLines(fset, cc.Body)
 		out = append(out, blockContext(name, "case", fset.Position(cc.Pos()).Line, total, inner, true))
 	}
 	return out

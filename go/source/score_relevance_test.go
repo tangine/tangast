@@ -14,11 +14,11 @@ func TestScoreRelevance(t *testing.T) {
 	}))
 	defer srv.Close()
 
-	results := []ChonResult{
+	results := []chonResult{
 		{Name: "pkg.A", Chon: 1},
 		{Name: "pkg.B", Chon: 2},
 	}
-	scores, err := ScoreRelevance(results, "q", srv.URL, "m", nil)
+	scores, err := scoreRelevance(results, "q", srv.URL, "m", nil)
 	if err != nil {
 		t.Fatalf("unexpected err: %v", err)
 	}
@@ -34,7 +34,7 @@ func TestScoreRelevance(t *testing.T) {
 		w.WriteHeader(http.StatusInternalServerError)
 	}))
 	defer errSrv.Close()
-	if _, err := ScoreRelevance(results, "q", errSrv.URL, "m", nil); err == nil {
+	if _, err := scoreRelevance(results, "q", errSrv.URL, "m", nil); err == nil {
 		t.Errorf("expected error when scorer fails")
 	}
 }

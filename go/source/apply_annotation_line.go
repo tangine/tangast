@@ -1,19 +1,19 @@
 //ff:func feature=parse type=util control=selection
-//ff:what //ff: key-value 쌍을 Annotation 구조체에 적용
+//ff:what annotation key-value 쌍을 annotation 구조체에 적용
 package source
 
-// ApplyAnnotationLine applies a parsed //ff: key-value pair to an Annotation.
-func ApplyAnnotationLine(ann *Annotation, key, value string) {
+// applyAnnotationLine applies a parsed annotation key-value pair to an annotation.
+func applyAnnotationLine(ann *annotation, key, value string) {
 	switch key {
 	case "func":
-		ann.Func = ParseFuncPairs(value)
+		ann.Func = parseFuncPairs(value)
 	case "type":
-		ann.Type = ParseFuncPairs(value)
+		ann.Type = parseFuncPairs(value)
 	case "what":
 		ann.What = value
 	case "why":
 		ann.Why = value
 	case "checked":
-		ann.Checked = ParseFuncPairs(value)
+		ann.Checked = parseFuncPairs(value)
 	}
 }

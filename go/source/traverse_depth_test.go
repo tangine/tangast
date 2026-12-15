@@ -6,13 +6,13 @@ import "testing"
 
 func TestTraverseDepth(t *testing.T) {
 	g := buildTestGraph()
-	results := TraverseDepth(g, "testdata.Caller", "calls", 3)
+	results := traverseDepth(g, "testdata.Caller", "calls", 3)
 
 	names := make(map[string]bool)
 	for _, r := range results {
 		names[r.Name] = true
 	}
 	if !names["testdata.HelperA"] || !names["testdata.HelperB"] || !names["testdata.Leaf"] {
-		t.Errorf("TraverseDepth = %v, want HelperA, HelperB, Leaf", results)
+		t.Errorf("traverseDepth = %v, want HelperA, HelperB, Leaf", results)
 	}
 }

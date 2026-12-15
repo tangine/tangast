@@ -26,12 +26,12 @@ func TestHasBacktick(t *testing.T) {
 	}
 
 	withBacktick := firstFunc("package p\nfunc f() string { return `raw` }\n")
-	if !HasBacktick(withBacktick) {
+	if !hasBacktick(withBacktick) {
 		t.Errorf("expected backtick detected")
 	}
 
 	noBacktick := firstFunc("package p\nfunc f() string { return \"plain\" }\n")
-	if HasBacktick(noBacktick) {
+	if hasBacktick(noBacktick) {
 		t.Errorf("expected no backtick")
 	}
 }
