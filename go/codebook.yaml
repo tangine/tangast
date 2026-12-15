@@ -1,0 +1,7 @@
+required:
+  feature:
+    parse: "Go source parsing and AST measurements"
+  type:
+    model: "Source snapshot"
+    parser: "AST analysis"
+    util: "Measurement helpers and tests"
