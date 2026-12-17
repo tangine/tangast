@@ -20,16 +20,16 @@ func RankSources(ctx toulmin.Context, b toulmin.Backing) error {
 	if err != nil {
 		return err
 	}
-	label := "[3/4] what"
+	label := "what"
 	if body {
-		label = "[4/4] body"
+		label = "body"
 	}
 	before := len(s.files)
-	var removed int
-	s.files, s.scores, removed, err = rankFiles(s.files, s.prompt, body, rate, s.provider.Generate)
+	files, scores, removed, err := rankFiles(s.files, s.prompt, body, rate, s.provider.Generate)
 	if err != nil {
 		return err
 	}
+	s.files, s.scores = files, scores
 	fmt.Printf("%s scoring: %d → %d (rate≥%.1f, %d removed)\n", label, before, len(s.files), rate, removed)
 	return nil
 }

@@ -24,14 +24,14 @@ func SelectSources(ctx toulmin.Context, b toulmin.Backing) error {
 	s := &selection{prompt: prompt, provider: &ollamaProvider{Endpoint: endpoint, Model: model}}
 	if search != "" {
 		s.files = filterSearch(files, parseSearch(search))
-		fmt.Printf("[1/4] search filter: %s → %d files\n[2/4] (skipped — direct search)\n", search, len(s.files))
+		fmt.Printf("search filter: %s → %d files\n", search, len(s.files))
 	} else {
 		features, err := selectFeature(prompt, book, s.provider.Generate)
 		if err != nil {
 			return err
 		}
 		s.files = filterFeature(files, features)
-		fmt.Printf("[1/4] feature selection: %s (LLM)\n[2/4] feature filter: %d → %d\n", strings.Join(features, ", "), len(files), len(s.files))
+		fmt.Printf("feature selection: %s (LLM)\nfeature filter: %d → %d\n", strings.Join(features, ", "), len(files), len(s.files))
 	}
 	return b.Set(ctx, "selection", s)
 }

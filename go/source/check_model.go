@@ -12,7 +12,11 @@ import (
 // checkModel verifies the model exists on the ollama endpoint.
 // If not found, prompts the user to pull it. Returns error if user declines or pull fails.
 func checkModel(endpoint, model string) error {
-	if modelExists(endpoint, model) {
+	found, err := modelExists(endpoint, model)
+	if err != nil {
+		return err
+	}
+	if found {
 		return nil
 	}
 
