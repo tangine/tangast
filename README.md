@@ -54,6 +54,10 @@ Use `tangostd/source` in a TANGO document. The Go generator imports `github.com/
 
 Model actions may send source text, metadata or prompts to the configured endpoint. The parsing and measurement actions work locally.
 
+## Contributors
+
+[Park Jun Woo](https://github.com/park-jun-woo) leads design and development. [OpenAI Codex](https://github.com/codex) contributed to the implementation and documentation.
+
 ## License
 
 [MIT](LICENSE). See [NOTICE](NOTICE) for the ignore matcher attribution and dependency notices.
