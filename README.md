@@ -11,6 +11,35 @@ The root package uses the Go standard library. The optional `source` package use
 
 Consumers choose which declarations to inspect, parse tool-specific annotations and apply thresholds.
 
+## Go quick start
+
+Use Go 1.27.4 in a fresh parent directory. The workspace selects the local engine.
+
+```sh
+git clone https://github.com/toulminhq/toulmin.git
+git clone https://github.com/toulminhq/tangoast.git
+go work init ./toulmin/go ./tangoast/go
+cd tangoast/go
+go test . -run '^TestParseFile$'
+```
+
+Run this example in the same module.
+
+```go
+package main
+
+import (
+    "fmt"
+    "github.com/toulminhq/tangoast/go"
+)
+
+func main() {
+    file, err := tangoast.ParseFile("demo.go", []byte("package demo\nfunc Run() {}"))
+    if err != nil { panic(err) }
+    fmt.Println(file.Package, file.Funcs) // demo [Run]
+}
+```
+
 ## TANGO source actions
 
 Use `tangostd/source` in a TANGO document. The Go generator imports `github.com/toulminhq/tangoast/go/source`. The public Go entry points are `Funcs` and its 16 actions. Pass opaque results between actions unchanged.
@@ -24,3 +53,7 @@ Use `tangostd/source` in a TANGO document. The Go generator imports `github.com/
 | `EnsureModel`, `ReviewInputs`, `ScoreSummary`, `RecordScore`, `PrintScores` | Prepare a model and review summaries. Review hashes and body ranking use the same snapshot of the first non-init function with a body. `RecordScore` writes a signature only after explicit acceptance and checks that the source still matches. |
 
 Model actions may send source text, metadata or prompts to the configured endpoint. The parsing and measurement actions work locally.
+
+## License
+
+[MIT](LICENSE). See [NOTICE](NOTICE) for the ignore matcher attribution and dependency notices.
