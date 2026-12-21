@@ -1,6 +1,6 @@
 //ff:func feature=parse type=parser control=iteration dimension=1
 //ff:what 파일 내 모든 함수의 최대 nesting depth 계산
-package tangoast
+package tangast
 
 import "go/ast"
 

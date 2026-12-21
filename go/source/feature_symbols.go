@@ -4,15 +4,15 @@ package source
 
 import (
 	"fmt"
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
-func FeatureSymbols(ctx toulmin.Context, b toulmin.Backing) error {
+func FeatureSymbols(ctx tangine.Context, b tangine.Backing) error {
 	files, err := snapshots(ctx, b)
 	if err != nil {
 		return err
 	}
-	key, err := toulmin.Arg[string](ctx, b, "feature")
+	key, err := tangine.Arg[string](ctx, b, "feature")
 	if err != nil {
 		return err
 	}

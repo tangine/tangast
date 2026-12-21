@@ -2,9 +2,9 @@
 //ff:what 측정 업무의 입력과 출력 목록
 package source
 
-import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+import "github.com/tangine/tangine/go/pkg/tangine"
 
-var Funcs = toulmin.Registry{
+var Funcs = tangine.Registry{
 	"EnsureModel": {Fn: EnsureModel, Usage: `
 in:
   endpoint: any

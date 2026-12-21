@@ -5,17 +5,17 @@ package source
 import (
 	"bytes"
 	"fmt"
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 	"os"
 	"strings"
 )
 
-func RecordScore(ctx toulmin.Context, b toulmin.Backing) error {
-	row, err := toulmin.Arg[map[string]any](ctx, b, "item")
+func RecordScore(ctx tangine.Context, b tangine.Backing) error {
+	row, err := tangine.Arg[map[string]any](ctx, b, "item")
 	if err != nil {
 		return err
 	}
-	stats, err := toulmin.Arg[map[string]int](ctx, b, "stats")
+	stats, err := tangine.Arg[map[string]int](ctx, b, "stats")
 	if err != nil {
 		return err
 	}
@@ -23,11 +23,11 @@ func RecordScore(ctx toulmin.Context, b toulmin.Backing) error {
 	if !ok {
 		return fmt.Errorf("missing snapshot")
 	}
-	accepted, err := toulmin.Arg[bool](ctx, b, "accepted")
+	accepted, err := tangine.Arg[bool](ctx, b, "accepted")
 	if err != nil {
 		return err
 	}
-	score, err := toulmin.Arg[float64](ctx, b, "score")
+	score, err := tangine.Arg[float64](ctx, b, "score")
 	if err != nil {
 		return err
 	}
@@ -39,11 +39,11 @@ func RecordScore(ctx toulmin.Context, b toulmin.Backing) error {
 		fmt.Fprintf(os.Stderr, "[FAIL] %s: score=%.2f\n", f.Path, score)
 		return nil
 	}
-	model, err := toulmin.Arg[string](ctx, b, "model")
+	model, err := tangine.Arg[string](ctx, b, "model")
 	if err != nil {
 		return err
 	}
-	tag, err := toulmin.Arg[string](ctx, b, "tag")
+	tag, err := tangine.Arg[string](ctx, b, "tag")
 	if err != nil {
 		return err
 	}

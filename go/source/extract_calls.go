@@ -3,12 +3,12 @@
 package source
 
 import (
-	"github.com/toulminhq/tangoast/go"
+	"github.com/tangine/tangast/go"
 	"go/ast"
 )
 
 func extractCallsForFile(g *callGraph, sf *snapshot, modulePath string, functions map[string]string) {
-	imports := tangoast.BuildImportMap(sf.Syntax, modulePath)
+	imports := tangast.BuildImportMap(sf.Syntax, modulePath)
 	methods := sf.Methods
 	for _, decl := range sf.Syntax.Decls {
 		fd, ok := decl.(*ast.FuncDecl)
@@ -22,7 +22,7 @@ func extractCallsForFile(g *callGraph, sf *snapshot, modulePath string, function
 		}
 		caller := qualifiedName(sf.Package, name)
 		seen := make(map[string]bool)
-		tangoast.CollectCallsFromFunc(fd, imports, functions, sf.Package, seen)
+		tangast.CollectCallsFromFunc(fd, imports, functions, sf.Package, seen)
 		g.Children[caller] = sortedKeys(seen)
 		for _, callee := range g.Children[caller] {
 			g.Parents[callee] = append(g.Parents[callee], caller)

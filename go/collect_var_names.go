@@ -1,6 +1,6 @@
 //ff:func feature=parse type=parser control=iteration dimension=1
 //ff:what ValueSpec에서 변수명 목록을 추출
-package tangoast
+package tangast
 
 import "go/ast"
 

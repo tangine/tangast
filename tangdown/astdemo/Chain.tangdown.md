@@ -2,13 +2,13 @@
 
 request의 root는 go.mod가 있는 경로다. 대상 함수에서 호출하는 함수만 두 단계까지 탐색한다.
 
-## tango:주제
+## tangdown:주제
 - 이 문서는 `astdemo` 의 `Chain` 이다
 
-## tango:참조
-- `source` 는 `tangostd/source` 에서 참조한다
+## tangdown:참조
+- `source` 는 `tangstd/source` 에서 참조한다
 
-## tango:업무
+## tangdown:업무
 - `ShowCalls` 를 한다면
   1. `request` 는 필수다
   2. `name` 는 필수다

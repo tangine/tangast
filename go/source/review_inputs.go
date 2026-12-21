@@ -3,10 +3,10 @@
 package source
 
 import (
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
-func ReviewInputs(ctx toulmin.Context, b toulmin.Backing) error {
+func ReviewInputs(ctx tangine.Context, b tangine.Backing) error {
 	files, err := snapshots(ctx, b)
 	if err != nil {
 		return err

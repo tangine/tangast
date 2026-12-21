@@ -3,13 +3,13 @@
 package source
 
 import (
-	"github.com/toulminhq/tangoast/go"
+	"github.com/tangine/tangast/go"
 	"strings"
 	"testing"
 )
 
 func TestExtractFuncSource(t *testing.T) {
-	source := func(src []byte) string { f, _ := tangoast.ParseFile("x.go", src); return string(extractFuncSource(f)) }
+	source := func(src []byte) string { f, _ := tangast.ParseFile("x.go", src); return string(extractFuncSource(f)) }
 	src := []byte("package x\n\nvar Y = 1\n\nfunc init() {}\n\nfunc Foo() int {\n\treturn 1\n}\n")
 	got := source(src)
 	if !strings.HasPrefix(got, "func Foo()") || !strings.Contains(got, "return 1") {

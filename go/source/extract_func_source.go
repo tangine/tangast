@@ -2,9 +2,9 @@
 //ff:what 파싱된 첫 일반 함수의 서명과 본문을 원본에서 잘라낸다
 package source
 
-import "github.com/toulminhq/tangoast/go"
+import "github.com/tangine/tangast/go"
 
-func extractFuncSource(f *tangoast.File) []byte {
+func extractFuncSource(f *tangast.File) []byte {
 	if f == nil {
 		return nil
 	}

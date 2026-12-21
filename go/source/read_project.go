@@ -5,19 +5,19 @@ package source
 import (
 	"bytes"
 	"fmt"
-	"github.com/toulminhq/tangoast/go"
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangast/go"
+	"github.com/tangine/tangine/go/pkg/tangine"
 	"os"
 	"path/filepath"
 	"strings"
 )
 
-func ReadProject(ctx toulmin.Context, b toulmin.Backing) error {
-	req, err := toulmin.Arg[map[string]any](ctx, b, "request")
+func ReadProject(ctx tangine.Context, b tangine.Backing) error {
+	req, err := tangine.Arg[map[string]any](ctx, b, "request")
 	if err != nil {
 		return err
 	}
-	prefix, err := toulmin.Arg[string](ctx, b, "prefix")
+	prefix, err := tangine.Arg[string](ctx, b, "prefix")
 	if err != nil {
 		return err
 	}
@@ -28,7 +28,7 @@ func ReadProject(ctx toulmin.Context, b toulmin.Backing) error {
 	if _, err := os.Stat(filepath.Join(root, "go.mod")); err != nil {
 		return err
 	}
-	marker, _ := toulmin.OptArg[string](ctx, b, "marker")
+	marker, _ := tangine.OptArg[string](ctx, b, "marker")
 	if marker != "" {
 		if _, err := os.Stat(filepath.Join(root, marker)); err != nil {
 			return err
@@ -38,11 +38,11 @@ func ReadProject(ctx toulmin.Context, b toulmin.Backing) error {
 		return fmt.Errorf("missing annotation prefix")
 	}
 
-	ignore, err := toulmin.OptArg[string](ctx, b, "ignore")
+	ignore, err := tangine.OptArg[string](ctx, b, "ignore")
 	if err != nil {
 		return err
 	}
-	exts, err := toulmin.OptArg[string](ctx, b, "extensions")
+	exts, err := tangine.OptArg[string](ctx, b, "extensions")
 	if err != nil {
 		return err
 	}
@@ -61,7 +61,7 @@ func ReadProject(ctx toulmin.Context, b toulmin.Backing) error {
 	paths := byExt[".go"]
 	files := make([]map[string]any, 0, len(paths))
 	for _, p := range paths {
-		f, err := tangoast.ParseFile(p, nil)
+		f, err := tangast.ParseFile(p, nil)
 		if err != nil {
 			return err
 		}

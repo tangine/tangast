@@ -4,12 +4,12 @@ package source
 
 import (
 	"fmt"
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 	"os"
 )
 
-func ScoreSummary(ctx toulmin.Context, b toulmin.Backing) error {
-	row, err := toulmin.Arg[map[string]any](ctx, b, "item")
+func ScoreSummary(ctx tangine.Context, b tangine.Backing) error {
+	row, err := tangine.Arg[map[string]any](ctx, b, "item")
 	if err != nil {
 		return err
 	}
@@ -17,9 +17,9 @@ func ScoreSummary(ctx toulmin.Context, b toulmin.Backing) error {
 	if !ok || f == nil || f.Annotation == nil {
 		return fmt.Errorf("missing snapshot")
 	}
-	endpoint, _ := toulmin.OptArg[string](ctx, b, "endpoint")
-	model, _ := toulmin.OptArg[string](ctx, b, "model")
-	kind, _ := toulmin.OptArg[string](ctx, b, "provider")
+	endpoint, _ := tangine.OptArg[string](ctx, b, "endpoint")
+	model, _ := tangine.OptArg[string](ctx, b, "model")
+	kind, _ := tangine.OptArg[string](ctx, b, "provider")
 	provider, err := newProvider(kind, endpoint, model)
 	if err != nil {
 		return err

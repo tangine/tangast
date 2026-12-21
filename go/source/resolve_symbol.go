@@ -3,19 +3,19 @@
 package source
 
 import (
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
-func ResolveSymbol(ctx toulmin.Context, b toulmin.Backing) error {
-	graph, err := toulmin.Arg[*callGraph](ctx, b, "graph")
+func ResolveSymbol(ctx tangine.Context, b tangine.Backing) error {
+	graph, err := tangine.Arg[*callGraph](ctx, b, "graph")
 	if err != nil {
 		return err
 	}
-	name, err := toulmin.Arg[string](ctx, b, "name")
+	name, err := tangine.Arg[string](ctx, b, "name")
 	if err != nil {
 		return err
 	}
-	pkg, _ := toulmin.OptArg[string](ctx, b, "package")
+	pkg, _ := tangine.OptArg[string](ctx, b, "package")
 	target, err := resolveTarget(graph, name, pkg)
 	if err != nil {
 		return err

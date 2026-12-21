@@ -1,10 +1,10 @@
-# tangoast
+# tangast
 
-[![version](https://img.shields.io/badge/version-v1.0.1-blue)](https://github.com/toulminhq/tangoast/releases)
+[![version](https://img.shields.io/badge/version-v1.0.1-blue)](https://github.com/tangine/tangast/releases)
 
 [filefunc](https://github.com/park-jun-woo/filefunc)에서 분리한 MIT 라이선스의 Go 소스 측정 도구입니다.
 
-루트 패키지는 Go 표준 라이브러리를 사용합니다. 선택 패키지 `source`는 Toulmin과 YAML을 사용합니다. `go/`에서 `go test ./...`을 실행합니다.
+루트 패키지는 Go 표준 라이브러리를 사용합니다. 선택 패키지 `source`는 Tangine과 YAML을 사용합니다. `go/`에서 `go test ./...`을 실행합니다.
 
 - `ParseFile(path, src)`는 src가 nil일 때 파일을 한 번 읽습니다. 바이트 슬라이스를 전달하면 그대로 쓰므로 스냅샷을 사용하는 중에는 수정하지 마세요.
 - `File`은 소스, 구문, 위치, 패키지, 선언, 줄 수, 최대 제어문 중첩 깊이를 제공합니다. else-if 연쇄는 같은 깊이로 계산하고 switch의 case와 일반 블록은 깊이를 늘리지 않습니다. 선언된 함수와 메서드 본문을 순회하며 중첩된 함수 리터럴은 제외합니다.
@@ -18,10 +18,10 @@
 새 상위 디렉터리에서 Go 1.27.5를 사용합니다. 워크스페이스는 로컬 엔진을 선택합니다.
 
 ```sh
-git clone https://github.com/toulminhq/toulmin.git
-git clone https://github.com/toulminhq/tangoast.git
-go work init ./toulmin/go ./tangoast/go
-cd tangoast/go
+git clone https://github.com/tangine/tangine.git
+git clone https://github.com/tangine/tangast.git
+go work init ./tangine/go ./tangast/go
+cd tangast/go
 go test . -run '^TestParseFile$'
 ```
 
@@ -32,19 +32,19 @@ package main
 
 import (
     "fmt"
-    "github.com/toulminhq/tangoast/go"
+    "github.com/tangine/tangast/go"
 )
 
 func main() {
-    file, err := tangoast.ParseFile("demo.go", []byte("package demo\nfunc Run() {}"))
+    file, err := tangast.ParseFile("demo.go", []byte("package demo\nfunc Run() {}"))
     if err != nil { panic(err) }
     fmt.Println(file.Package, file.Funcs) // demo [Run]
 }
 ```
 
-## TANGO 소스 분석 동작
+## TANGDOWN 소스 분석 동작
 
-TANGO 문서에서 `tangostd/source`를 사용하면 Go 생성기가 `github.com/toulminhq/tangoast/go/source`를 가져옵니다. 공개 진입점은 `Funcs`와 등록된 동작 16개입니다. 내부 구조가 공개되지 않은 결과는 다음 동작에 그대로 전달합니다.
+TANGDOWN 문서에서 `tangstd/source`를 사용하면 Go 생성기가 `github.com/tangine/tangast/go/source`를 가져옵니다. 공개 진입점은 `Funcs`와 등록된 동작 16개입니다. 내부 구조가 공개되지 않은 결과는 다음 동작에 그대로 전달합니다.
 
 | 동작 | 입력과 처리 방식 |
 | --- | --- |

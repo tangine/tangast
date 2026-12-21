@@ -4,15 +4,15 @@ package source
 
 import (
 	"fmt"
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
-func PrintScores(ctx toulmin.Context, b toulmin.Backing) error {
-	stats, err := toulmin.Arg[map[string]int](ctx, b, "stats")
+func PrintScores(ctx tangine.Context, b tangine.Backing) error {
+	stats, err := tangine.Arg[map[string]int](ctx, b, "stats")
 	if err != nil {
 		return err
 	}
-	label, _ := toulmin.OptArg[string](ctx, b, "label")
+	label, _ := tangine.OptArg[string](ctx, b, "label")
 	fmt.Printf("\n%s: %d passed, %d failed, %d skipped\n", label, stats["passed"], stats["failed"], stats["total"]-stats["passed"]-stats["failed"])
 	return b.Set(ctx, "failed", int64(stats["failed"]))
 }

@@ -1,6 +1,6 @@
 //ff:func feature=parse type=util control=sequence
 //ff:what test: TestCollectCallsFromFunc
-package tangoast
+package tangast
 
 import (
 	"go/ast"

@@ -4,19 +4,19 @@ package source
 
 import (
 	"fmt"
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
-func RankSources(ctx toulmin.Context, b toulmin.Backing) error {
-	s, err := toulmin.Arg[*selection](ctx, b, "selection")
+func RankSources(ctx tangine.Context, b tangine.Backing) error {
+	s, err := tangine.Arg[*selection](ctx, b, "selection")
 	if err != nil {
 		return err
 	}
-	body, err := toulmin.Arg[bool](ctx, b, "body")
+	body, err := tangine.Arg[bool](ctx, b, "body")
 	if err != nil {
 		return err
 	}
-	rate, err := toulmin.Arg[float64](ctx, b, "rate")
+	rate, err := tangine.Arg[float64](ctx, b, "rate")
 	if err != nil {
 		return err
 	}

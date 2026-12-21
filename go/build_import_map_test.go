@@ -1,6 +1,6 @@
 //ff:func feature=parse type=util control=sequence
 //ff:what test: TestBuildImportMap
-package tangoast
+package tangast
 
 import (
 	"go/parser"

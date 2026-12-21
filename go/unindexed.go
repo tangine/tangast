@@ -1,6 +1,6 @@
 //ff:func feature=parse type=parser control=selection
 //ff:what 제네릭 호출과 메서드 수신 타입에서 타입 인수와 괄호를 벗긴다
-package tangoast
+package tangast
 
 import "go/ast"
 

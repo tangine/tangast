@@ -1,6 +1,6 @@
 //ff:func feature=parse type=parser control=iteration dimension=1
 //ff:what GenDecl에서 type/var 정보를 File에 수집
-package tangoast
+package tangast
 
 import (
 	"go/ast"

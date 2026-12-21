@@ -1,6 +1,6 @@
 //ff:type feature=parse type=model
 //ff:what Go 소스 파일의 파싱된 구조를 담는 구조체
-package tangoast
+package tangast
 
 import (
 	"go/ast"

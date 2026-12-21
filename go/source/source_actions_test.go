@@ -8,7 +8,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestSourceActions(t *testing.T) {
@@ -22,14 +22,14 @@ func TestSourceActions(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	ctx := toulmin.NewContext()
-	if err := ReadProject(ctx, toulmin.Backing{
-		toulmin.InSpec{Name: "request", Value: map[string]any{"root": root}},
-		toulmin.InSpec{Name: "prefix", Value: "//tag:"},
-		toulmin.InSpec{Name: "ignore", Value: "skip.list"},
-		toulmin.InSpec{Name: "extensions", Value: ".ts .py"},
-		toulmin.OutSpec{Name: "files", Path: []string{"files"}},
-		toulmin.OutSpec{Name: "groups", Path: []string{"groups"}},
+	ctx := tangine.NewContext()
+	if err := ReadProject(ctx, tangine.Backing{
+		tangine.InSpec{Name: "request", Value: map[string]any{"root": root}},
+		tangine.InSpec{Name: "prefix", Value: "//tag:"},
+		tangine.InSpec{Name: "ignore", Value: "skip.list"},
+		tangine.InSpec{Name: "extensions", Value: ".ts .py"},
+		tangine.OutSpec{Name: "files", Path: []string{"files"}},
+		tangine.OutSpec{Name: "groups", Path: []string{"groups"}},
 	}); err != nil {
 		t.Fatal(err)
 	}
@@ -40,19 +40,19 @@ func TestSourceActions(t *testing.T) {
 	}
 	files, _ := ctx.Get("files")
 	input := files.([]map[string]any)[0]["parsed"].(*snapshot)
-	if err := MeasureFile(ctx, toulmin.Backing{
-		toulmin.InSpec{Name: "file", Value: input},
-		toulmin.OutSpec{Name: "facts", Path: []string{"facts"}},
+	if err := MeasureFile(ctx, tangine.Backing{
+		tangine.InSpec{Name: "file", Value: input},
+		tangine.OutSpec{Name: "facts", Path: []string{"facts"}},
 	}); err != nil {
 		t.Fatal(err)
 	}
 	facts, _ := ctx.Get("facts")
 	checkObservation(t, facts.(map[string]any), "what", "works")
 	checkObservation(t, facts.(map[string]any), "last-annotation", 2)
-	if err := CallGraphOf(ctx, toulmin.Backing{
-		toulmin.InSpec{Name: "files", Path: []string{"files"}},
-		toulmin.InSpec{Name: "root", Value: root},
-		toulmin.OutSpec{Name: "graph", Path: []string{"graph"}},
+	if err := CallGraphOf(ctx, tangine.Backing{
+		tangine.InSpec{Name: "files", Path: []string{"files"}},
+		tangine.InSpec{Name: "root", Value: root},
+		tangine.OutSpec{Name: "graph", Path: []string{"graph"}},
 	}); err != nil {
 		t.Fatal(err)
 	}

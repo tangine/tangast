@@ -4,33 +4,33 @@ package source
 
 import (
 	"fmt"
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 	"os"
 )
 
-func PrintTrace(ctx toulmin.Context, b toulmin.Backing) error {
-	rows, err := toulmin.Arg[[]chonResult](ctx, b, "rows")
+func PrintTrace(ctx tangine.Context, b tangine.Backing) error {
+	rows, err := tangine.Arg[[]chonResult](ctx, b, "rows")
 	if err != nil {
 		return err
 	}
-	name, err := toulmin.Arg[string](ctx, b, "name")
+	name, err := tangine.Arg[string](ctx, b, "name")
 	if err != nil {
 		return err
 	}
-	index, err := toulmin.Arg[map[string]*snapshot](ctx, b, "index")
+	index, err := tangine.Arg[map[string]*snapshot](ctx, b, "index")
 	if err != nil {
 		return err
 	}
-	meta, _ := toulmin.OptArg[string](ctx, b, "meta")
-	prompt, _ := toulmin.OptArg[string](ctx, b, "prompt")
-	rate, _ := toulmin.OptArg[float64](ctx, b, "rate")
-	endpoint, _ := toulmin.OptArg[string](ctx, b, "endpoint")
-	model, _ := toulmin.OptArg[string](ctx, b, "model")
-	sep, _ := toulmin.OptArg[bool](ctx, b, "separator")
+	meta, _ := tangine.OptArg[string](ctx, b, "meta")
+	prompt, _ := tangine.OptArg[string](ctx, b, "prompt")
+	rate, _ := tangine.OptArg[float64](ctx, b, "rate")
+	endpoint, _ := tangine.OptArg[string](ctx, b, "endpoint")
+	model, _ := tangine.OptArg[string](ctx, b, "model")
+	sep, _ := tangine.OptArg[bool](ctx, b, "separator")
 	var scores map[int]float64
 	removed := 0
 	if rate == 0 {
-		rate, _ = toulmin.OptArg[float64](ctx, b, "default-rate")
+		rate, _ = tangine.OptArg[float64](ctx, b, "default-rate")
 	}
 	if prompt != "" {
 		scores, err = scoreRelevance(rows, prompt, endpoint, model, index)

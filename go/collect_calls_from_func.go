@@ -1,6 +1,6 @@
 //ff:func feature=parse type=util control=sequence
 //ff:what 단일 FuncDecl의 body를 AST 순회하여 프로젝트 내 호출을 seen에 수집
-package tangoast
+package tangast
 
 import "go/ast"
 

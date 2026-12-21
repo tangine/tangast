@@ -4,23 +4,23 @@ package source
 
 import (
 	"fmt"
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 	"strings"
 )
 
-func SelectSources(ctx toulmin.Context, b toulmin.Backing) error {
+func SelectSources(ctx tangine.Context, b tangine.Backing) error {
 	files, err := snapshots(ctx, b)
 	if err != nil {
 		return err
 	}
-	book, err := toulmin.Arg[*codebook](ctx, b, "book")
+	book, err := tangine.Arg[*codebook](ctx, b, "book")
 	if err != nil || book == nil {
 		return fmt.Errorf("invalid codebook")
 	}
-	prompt, _ := toulmin.OptArg[string](ctx, b, "prompt")
-	search, _ := toulmin.OptArg[string](ctx, b, "search")
-	endpoint, _ := toulmin.OptArg[string](ctx, b, "endpoint")
-	model, _ := toulmin.OptArg[string](ctx, b, "model")
+	prompt, _ := tangine.OptArg[string](ctx, b, "prompt")
+	search, _ := tangine.OptArg[string](ctx, b, "search")
+	endpoint, _ := tangine.OptArg[string](ctx, b, "endpoint")
+	model, _ := tangine.OptArg[string](ctx, b, "model")
 	s := &selection{prompt: prompt, provider: &ollamaProvider{Endpoint: endpoint, Model: model}}
 	if search != "" {
 		s.files = filterSearch(files, parseSearch(search))

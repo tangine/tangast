@@ -5,26 +5,26 @@ package source
 import (
 	"fmt"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
-func MeasureFile(ctx toulmin.Context, b toulmin.Backing) error {
-	file, err := toulmin.Arg[*snapshot](ctx, b, "file")
+func MeasureFile(ctx tangine.Context, b tangine.Backing) error {
+	file, err := tangine.Arg[*snapshot](ctx, b, "file")
 	if err != nil {
 		return err
 	}
 	if file == nil {
 		return fmt.Errorf("missing source snapshot")
 	}
-	book, err := toulmin.OptArg[*codebook](ctx, b, "book")
+	book, err := tangine.OptArg[*codebook](ctx, b, "book")
 	if err != nil {
 		return err
 	}
-	src, err := toulmin.OptArg[[]byte](ctx, b, "source")
+	src, err := tangine.OptArg[[]byte](ctx, b, "source")
 	if err != nil {
 		return err
 	}
-	limits, err := toulmin.OptArg[map[string]any](ctx, b, "thresholds")
+	limits, err := tangine.OptArg[map[string]any](ctx, b, "thresholds")
 	if err != nil {
 		return err
 	}

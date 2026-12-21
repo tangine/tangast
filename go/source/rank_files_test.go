@@ -5,13 +5,13 @@ package source
 import (
 	"crypto/sha256"
 	"fmt"
-	"github.com/toulminhq/tangoast/go"
+	"github.com/tangine/tangast/go"
 	"testing"
 )
 
 func TestRankFiles(t *testing.T) {
 	const body = "func Run() {}"
-	f, err := tangoast.ParseFile("sample.go", []byte("package x\nfunc init(){}\n"+body))
+	f, err := tangast.ParseFile("sample.go", []byte("package x\nfunc init(){}\n"+body))
 	if err != nil {
 		t.Fatal(err)
 	}

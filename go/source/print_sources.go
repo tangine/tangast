@@ -3,12 +3,12 @@
 package source
 
 import (
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 	"os"
 )
 
-func PrintSources(ctx toulmin.Context, b toulmin.Backing) error {
-	s, err := toulmin.Arg[*selection](ctx, b, "selection")
+func PrintSources(ctx tangine.Context, b tangine.Backing) error {
+	s, err := tangine.Arg[*selection](ctx, b, "selection")
 	if err != nil {
 		return err
 	}

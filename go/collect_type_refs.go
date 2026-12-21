@@ -1,6 +1,6 @@
 //ff:func feature=parse type=parser control=sequence
 //ff:what FuncDecl에서 프로젝트 내부 타입 참조를 수집
-package tangoast
+package tangast
 
 import "go/ast"
 

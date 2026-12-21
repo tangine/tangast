@@ -1,4 +1,4 @@
-tangoast
+tangast
 Copyright (c) 2026 Park Jun Woo
 
 Go measurements extracted from https://github.com/park-jun-woo/filefunc
@@ -30,7 +30,7 @@ https://github.com/denormal/go-gitignore. Its notice follows.
   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
   SOFTWARE.
 
-The optional source package imports github.com/toulminhq/toulmin/go
+The optional source package imports github.com/tangine/tangine/go
 (MIT) and gopkg.in/yaml.v3 v3.0.1. See go/go.mod for versions.
 
 Go YAML

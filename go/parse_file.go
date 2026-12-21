@@ -1,6 +1,6 @@
 //ff:func feature=parse type=parser control=iteration dimension=1
 //ff:what Go 소스 파일을 파싱하여 File 구조체로 변환
-package tangoast
+package tangast
 
 import (
 	"go/ast"

@@ -1,6 +1,6 @@
 //ff:func feature=parse type=util control=iteration dimension=1
 //ff:what test: TestCollectFuncDecl
-package tangoast
+package tangast
 
 import (
 	"go/ast"

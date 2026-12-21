@@ -1,6 +1,6 @@
 //ff:func feature=parse type=parser control=sequence
 //ff:what CallExpr에서 프로젝트 내부 qualified 함수명(pkg.FuncName)을 추출
-package tangoast
+package tangast
 
 import "go/ast"
 

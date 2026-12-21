@@ -1,6 +1,6 @@
 //ff:func feature=parse type=parser control=sequence
 //ff:what 메서드 리시버의 타입명을 추출
-package tangoast
+package tangast
 
 import "go/ast"
 

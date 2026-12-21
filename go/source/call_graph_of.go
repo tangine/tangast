@@ -3,16 +3,16 @@
 package source
 
 import (
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 	"path/filepath"
 )
 
-func CallGraphOf(ctx toulmin.Context, b toulmin.Backing) error {
+func CallGraphOf(ctx tangine.Context, b tangine.Backing) error {
 	files, err := snapshots(ctx, b)
 	if err != nil {
 		return err
 	}
-	root, _ := toulmin.OptArg[string](ctx, b, "root")
+	root, _ := tangine.OptArg[string](ctx, b, "root")
 	mod, err := readModulePath(filepath.Join(root, "go.mod"))
 	if err != nil {
 		return err

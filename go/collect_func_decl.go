@@ -1,6 +1,6 @@
 //ff:func feature=parse type=parser control=sequence
 //ff:what FuncDecl에서 func/method/init 정보를 File에 수집
-package tangoast
+package tangast
 
 import (
 	"go/ast"

@@ -3,18 +3,18 @@
 package source
 
 import (
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 	"gopkg.in/yaml.v3"
 	"os"
 	"path/filepath"
 )
 
-func ReadBook(ctx toulmin.Context, b toulmin.Backing) error {
-	req, err := toulmin.Arg[map[string]any](ctx, b, "request")
+func ReadBook(ctx tangine.Context, b tangine.Backing) error {
+	req, err := tangine.Arg[map[string]any](ctx, b, "request")
 	if err != nil {
 		return err
 	}
-	name, err := toulmin.Arg[string](ctx, b, "name")
+	name, err := tangine.Arg[string](ctx, b, "name")
 	if err != nil {
 		return err
 	}
