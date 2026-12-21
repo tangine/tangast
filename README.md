@@ -1,5 +1,7 @@
 # tangoast
 
+[![version](https://img.shields.io/badge/version-v1.0.1-blue)](https://github.com/toulminhq/tangoast/releases)
+
 [filefunc](https://github.com/park-jun-woo/filefunc)에서 분리한 MIT 라이선스의 Go 소스 측정 도구입니다.
 
 루트 패키지는 Go 표준 라이브러리를 사용합니다. 선택 패키지 `source`는 Toulmin과 YAML을 사용합니다. `go/`에서 `go test ./...`을 실행합니다.
