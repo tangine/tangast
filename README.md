@@ -56,6 +56,46 @@ TANGDOWN 문서에서 `tangstd/source`를 사용하면 Go 생성기가 `github.c
 
 모델을 사용하는 동작은 설정된 엔드포인트에 소스, 메타데이터, 프롬프트를 보낼 수 있습니다. 파싱과 측정은 로컬에서 처리합니다.
 
+## ignore 패턴 매칭
+
+`github.com/tangine/tangast/go/pkg/ignore`는 gitignore 형식의 제외 파일을 읽어 경로의 제외 여부를 판정합니다. Go 표준 라이브러리만 사용합니다.
+
+- `func Parse(text string) *Matcher`는 제외 파일의 내용을 컴파일합니다.
+- `func ReadFile(path string) (*Matcher, error)`는 파일을 읽어 컴파일합니다. 파일이 없으면 오류 없이 아무것도 제외하지 않는 `Matcher`를 반환합니다.
+- `func (m *Matcher) Match(rel string, isDir bool) bool`은 `rel`이 제외되는지 알려 줍니다. `rel`은 제외 파일이 적용되는 폴더를 기준으로 한 `/` 구분 상대 경로이고, `isDir`은 디렉터리 여부입니다. `Matcher`의 영값과 nil은 아무것도 제외하지 않습니다.
+
+| 문법 | 뜻 |
+| --- | --- |
+| 빈 줄, `# 주석` | 무시합니다. |
+| `\#x`, `\!x` | 맨 앞의 `#`, `!`를 글자 그대로 봅니다. |
+| 끝 공백 | `\ `로 이스케이프하지 않으면 무시합니다. |
+| `!pattern` | 앞선 패턴이 제외한 것을 되살립니다. 마지막에 맞은 패턴이 이깁니다. |
+| `name` (`/` 없음) | 어느 깊이에 있든 같은 이름의 파일과 디렉터리에 맞습니다. |
+| `/name`, `a/b` (앞이나 중간에 `/`) | 기준 폴더에 고정합니다. |
+| `name/` (끝에 `/`) | 디렉터리에만 맞습니다. |
+| `*`, `?`, `[abc]`, `[!a]`, `[a-z]`, `[[:digit:]]` | 경로 한 단계 안에서만 맞으며 `/`를 넘지 않습니다. |
+| `**/x`, `a/**`, `a/**/b` | 차례로 모든 깊이의 `x`, `a` 안의 모든 것, 사이에 디렉터리가 0개 이상인 경로입니다. |
+
+닫히지 않은 `[`처럼 잘못된 패턴은 아무것에도 맞지 않습니다.
+
+`Match`는 경로 하나만 보고 부모 디렉터리는 확인하지 않습니다. 제외된 디렉터리로 내려가지 않는 것은 호출자 몫입니다. 다음처럼 `filepath.SkipDir`을 반환하면 제외된 디렉터리 안의 파일은 `!`로 되살릴 수 없다는 gitignore 규칙도 지켜집니다. 기준 폴더 자신은 판정하지 않고 넘깁니다.
+
+```go
+m, err := ignore.ReadFile(filepath.Join(root, ".mdcignore"))
+if err != nil { return err }
+return filepath.WalkDir(root, func(path string, d fs.DirEntry, err error) error {
+    if err != nil || path == root { return err }
+    rel, err := filepath.Rel(root, path)
+    if err != nil { return err }
+    if m.Match(filepath.ToSlash(rel), d.IsDir()) {
+        if d.IsDir() { return filepath.SkipDir }
+        return nil
+    }
+    // 제외되지 않은 path를 처리합니다.
+    return nil
+})
+```
+
 ## 기여자
 
 [박준우](https://github.com/park-jun-woo)가 설계와 개발을 이끌고 [OpenAI Codex](https://github.com/codex)가 구현과 문서 작성에 참여했습니다.

@@ -4,7 +4,7 @@ Copyright (c) 2026 Park Jun Woo
 Go measurements extracted from https://github.com/park-jun-woo/filefunc
 under the MIT License. See LICENSE.
 
-The ignore matcher in go/source adapts go-gitignore from
+The ignore matcher in go/pkg/ignore adapts go-gitignore from
 https://github.com/boyter/gocodewalker v1.5.1, a fork of
 https://github.com/denormal/go-gitignore. Its notice follows.
 

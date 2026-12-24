@@ -5,6 +5,7 @@ package source
 import (
 	"bytes"
 	"fmt"
+	"github.com/tangine/tangast/go/pkg/ignore"
 	"github.com/tangine/tangast/go/pkg/tangast"
 	"github.com/tangine/tangine/go/pkg/tangine"
 	"os"
@@ -38,7 +39,7 @@ func ReadProject(ctx tangine.Context, b tangine.Backing) error {
 		return fmt.Errorf("missing annotation prefix")
 	}
 
-	ignore, err := tangine.OptArg[string](ctx, b, "ignore")
+	ignoreFile, err := tangine.OptArg[string](ctx, b, "ignore")
 	if err != nil {
 		return err
 	}
@@ -47,14 +48,14 @@ func ReadProject(ctx tangine.Context, b tangine.Backing) error {
 		return err
 	}
 	extensions := strings.Fields(exts)
-	var patterns []string
-	if ignore != "" {
-		patterns, err = readIgnorePatterns(filepath.Join(root, ignore))
+	var matcher *ignore.Matcher
+	if ignoreFile != "" {
+		matcher, err = ignore.ReadFile(filepath.Join(root, ignoreFile))
 		if err != nil {
 			return err
 		}
 	}
-	byExt, err := walkFiles(root, append(extensions, ".go"), patterns)
+	byExt, err := walkFiles(root, append(extensions, ".go"), matcher)
 	if err != nil {
 		return err
 	}

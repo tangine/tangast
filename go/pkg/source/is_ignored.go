@@ -2,12 +2,16 @@
 //ff:what 순회 중인 경로를 루트 기준 슬래시 상대 경로로 바꿔 ignore 제외 여부를 판별 (루트 자신은 제외하지 않음)
 package source
 
-import "path/filepath"
+import (
+	"path/filepath"
 
-func isIgnored(root string, path string, isDir bool, rules []ignoreRule) bool {
+	"github.com/tangine/tangast/go/pkg/ignore"
+)
+
+func isIgnored(root string, path string, isDir bool, matcher *ignore.Matcher) bool {
 	rel, err := filepath.Rel(root, path)
 	if err != nil || rel == "." {
 		return false
 	}
-	return matchIgnore(filepath.ToSlash(rel), isDir, rules)
+	return matcher.Match(filepath.ToSlash(rel), isDir)
 }

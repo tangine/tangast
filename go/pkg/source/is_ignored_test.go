@@ -5,10 +5,12 @@ package source
 import (
 	"path/filepath"
 	"testing"
+
+	"github.com/tangine/tangast/go/pkg/ignore"
 )
 
 func TestIsFFIgnored(t *testing.T) {
-	rules := compileIgnorePatterns([]string{"*"})
+	rules := ignore.Parse("*")
 	root := filepath.Join("some", "root")
 	if isIgnored(root, root, true, rules) {
 		t.Error("root itself must never be ignored")
@@ -16,7 +18,7 @@ func TestIsFFIgnored(t *testing.T) {
 	if !isIgnored(root, filepath.Join(root, "a", "b.go"), false, rules) {
 		t.Error("expected root/a/b.go to be ignored by *")
 	}
-	anchored := compileIgnorePatterns([]string{"/src"})
+	anchored := ignore.Parse("/src")
 	if !isIgnored(root, filepath.Join(root, "src"), true, anchored) {
 		t.Error("/src should be anchored at the walk root")
 	}
