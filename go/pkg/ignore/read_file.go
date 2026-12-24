@@ -6,7 +6,7 @@ import "os"
 
 // ReadFile reads and compiles the ignore file at path. A missing file is not
 // an error: it yields a Matcher that matches nothing.
-func ReadFile(path string) (*Matcher, error) {
+func ReadFile(path string, options ...Option) (*Matcher, error) {
 	data, err := os.ReadFile(path)
 	if os.IsNotExist(err) {
 		return &Matcher{}, nil
@@ -14,5 +14,5 @@ func ReadFile(path string) (*Matcher, error) {
 	if err != nil {
 		return nil, err
 	}
-	return Parse(string(data)), nil
+	return Parse(string(data), options...), nil
 }

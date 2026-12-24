@@ -18,7 +18,7 @@ func TestMatchIgnoreSegments(t *testing.T) {
 		{[]string{"x", "b"}, []string{"a", "b"}, false},
 	}
 	for _, c := range cases {
-		segs, ok := compileIgnoreSegments(c.pattern)
+		segs, ok := compileIgnoreSegments(c.pattern, false)
 		if !ok {
 			t.Fatalf("compileIgnoreSegments(%v) failed", c.pattern)
 		}

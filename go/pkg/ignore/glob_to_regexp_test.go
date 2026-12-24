@@ -23,7 +23,7 @@ func TestGlobToRegexp(t *testing.T) {
 		{`[!]]`, "a", true},
 	}
 	for _, c := range cases {
-		re, err := globToRegexp(c.glob)
+		re, err := globToRegexp(c.glob, false)
 		got := err == nil && re.MatchString(c.name)
 		if got != c.want {
 			t.Errorf("glob %q vs %q: got %v (err %v), want %v", c.glob, c.name, got, err, c.want)

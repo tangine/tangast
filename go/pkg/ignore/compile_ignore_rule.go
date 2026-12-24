@@ -6,7 +6,7 @@ package ignore
 
 import "strings"
 
-func compileIgnoreRule(line string) (ignoreRule, bool) {
+func compileIgnoreRule(line string, foldCase bool) (ignoreRule, bool) {
 	rule := ignoreRule{}
 	if strings.HasPrefix(line, "!") {
 		rule.negated = true
@@ -26,7 +26,7 @@ func compileIgnoreRule(line string) (ignoreRule, bool) {
 	if !anchored {
 		parts = append([]string{"**"}, parts...)
 	}
-	segs, ok := compileIgnoreSegments(parts)
+	segs, ok := compileIgnoreSegments(parts, foldCase)
 	rule.segs = segs
 	return rule, ok
 }

@@ -3,5 +3,5 @@
 package ignore
 
 func ignoredBy(lines []string, rel string, isDir bool) bool {
-	return matchIgnore(rel, isDir, compileIgnorePatterns(lines))
+	return matchIgnore(rel, isDir, compileIgnorePatterns(lines, false))
 }

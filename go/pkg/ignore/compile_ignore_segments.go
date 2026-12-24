@@ -4,14 +4,14 @@ package ignore
 
 import "regexp"
 
-func compileIgnoreSegments(parts []string) ([]*regexp.Regexp, bool) {
+func compileIgnoreSegments(parts []string, foldCase bool) ([]*regexp.Regexp, bool) {
 	segs := make([]*regexp.Regexp, 0, len(parts))
 	for _, part := range parts {
 		if part == "**" {
 			segs = append(segs, nil)
 			continue
 		}
-		re, err := globToRegexp(part)
+		re, err := globToRegexp(part, foldCase)
 		if err != nil {
 			return nil, false
 		}

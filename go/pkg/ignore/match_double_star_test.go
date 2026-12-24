@@ -27,7 +27,7 @@ func TestMatchDoubleStar(t *testing.T) {
 		{strings.Split(strings.Repeat("a/", 60)+"a", "/"), strings.Split(strings.Repeat("a/**/", 12)+"b", "/"), false},
 	}
 	for _, c := range cases {
-		segs, ok := compileIgnoreSegments(c.rest)
+		segs, ok := compileIgnoreSegments(c.rest, false)
 		if !ok {
 			t.Fatalf("compileIgnoreSegments(%v) failed", c.rest)
 		}

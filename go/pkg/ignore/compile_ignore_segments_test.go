@@ -5,7 +5,7 @@ package ignore
 import "testing"
 
 func TestCompileIgnoreSegments(t *testing.T) {
-	segs, ok := compileIgnoreSegments([]string{"a", "**", "*.go"})
+	segs, ok := compileIgnoreSegments([]string{"a", "**", "*.go"}, false)
 	if !ok {
 		t.Fatal("compileIgnoreSegments: want ok")
 	}
@@ -22,7 +22,7 @@ func TestCompileIgnoreSegments(t *testing.T) {
 		t.Error("segs[2] should match \"x.go\"")
 	}
 
-	if segs, ok := compileIgnoreSegments([]string{"a", "[b"}); ok || segs != nil {
+	if segs, ok := compileIgnoreSegments([]string{"a", "[b"}, false); ok || segs != nil {
 		t.Errorf("unterminated class: got %v, %v; want nil, false", segs, ok)
 	}
 }
