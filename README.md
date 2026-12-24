@@ -4,7 +4,7 @@
 
 [filefunc](https://github.com/park-jun-woo/filefunc)에서 분리한 MIT 라이선스의 Go 소스 측정 도구입니다.
 
-루트 패키지는 Go 표준 라이브러리를 사용합니다. 선택 패키지 `source`는 Tangine과 YAML을 사용합니다. `go/`에서 `go test ./...`을 실행합니다.
+`go/pkg/tangast` 패키지는 Go 표준 라이브러리를 사용합니다. 선택 패키지 `go/pkg/source`는 Tangine과 YAML을 사용합니다. `go/`에서 `go test ./...`을 실행합니다.
 
 - `ParseFile(path, src)`는 src가 nil일 때 파일을 한 번 읽습니다. 바이트 슬라이스를 전달하면 그대로 쓰므로 스냅샷을 사용하는 중에는 수정하지 마세요.
 - `File`은 소스, 구문, 위치, 패키지, 선언, 줄 수, 최대 제어문 중첩 깊이를 제공합니다. else-if 연쇄는 같은 깊이로 계산하고 switch의 case와 일반 블록은 깊이를 늘리지 않습니다. 선언된 함수와 메서드 본문을 순회하며 중첩된 함수 리터럴은 제외합니다.
@@ -22,7 +22,7 @@ git clone https://github.com/tangine/tangine.git
 git clone https://github.com/tangine/tangast.git
 go work init ./tangine/go ./tangast/go
 cd tangast/go
-go test . -run '^TestParseFile$'
+go test ./pkg/tangast -run '^TestParseFile$'
 ```
 
 같은 모듈에서 다음 예제를 실행합니다.
