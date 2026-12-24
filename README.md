@@ -60,9 +60,18 @@ TANGDOWN 문서에서 `tangstd/source`를 사용하면 Go 생성기가 `github.c
 
 `github.com/tangine/tangast/go/pkg/ignore`는 gitignore 형식의 제외 파일을 읽어 경로의 제외 여부를 판정합니다. Go 표준 라이브러리만 사용합니다.
 
-- `func Parse(text string) *Matcher`는 제외 파일의 내용을 컴파일합니다.
-- `func ReadFile(path string) (*Matcher, error)`는 파일을 읽어 컴파일합니다. 파일이 없으면 오류 없이 아무것도 제외하지 않는 `Matcher`를 반환합니다.
+- `func Parse(text string, options ...Option) *Matcher`는 제외 파일의 내용을 컴파일합니다.
+- `func ReadFile(path string, options ...Option) (*Matcher, error)`는 파일을 읽어 컴파일합니다. 파일이 없으면 오류 없이 아무것도 제외하지 않는 `Matcher`를 반환합니다.
 - `func (m *Matcher) Match(rel string, isDir bool) bool`은 `rel`이 제외되는지 알려 줍니다. `rel`은 제외 파일이 적용되는 폴더를 기준으로 한 `/` 구분 상대 경로이고, `isDir`은 디렉터리 여부입니다. `Matcher`의 영값과 nil은 아무것도 제외하지 않습니다.
+- `func (m *Matcher) MatchWithParents(rel string, isDir bool) bool`은 `rel` 자신이나 그 부모 폴더 중 하나가 제외되는지 알려 줍니다.
+- `func (m *Matcher) WalkDir(root string, fn fs.WalkDirFunc) error`는 제외된 것을 빼고 `root` 아래를 훑습니다.
+
+선택을 주지 않으면 대소문자를 가리고 첫머리의 BOM도 첫 줄의 글자로 봅니다. 필요한 것만 `ignore.ReadFile(path, ignore.FoldCase, ignore.TrimBOM)`처럼 넘깁니다.
+
+| 선택 | 뜻 |
+| --- | --- |
+| `FoldCase` | 대소문자를 가리지 않습니다. `[a-z]`, `[!a]`, `[[:upper:]]` 같은 문자 집합에도 적용되어 `[[:upper:]]`는 `a`에도 맞고 `[!a]`는 `A`에도 맞지 않습니다. |
+| `TrimBOM` | 내용 첫머리의 UTF-8 BOM 하나를 지웁니다. |
 
 | 문법 | 뜻 |
 | --- | --- |
@@ -78,23 +87,20 @@ TANGDOWN 문서에서 `tangstd/source`를 사용하면 Go 생성기가 `github.c
 
 닫히지 않은 `[`처럼 잘못된 패턴은 아무것에도 맞지 않습니다.
 
-`Match`는 경로 하나만 보고 부모 디렉터리는 확인하지 않습니다. 제외된 디렉터리로 내려가지 않는 것은 호출자 몫입니다. 다음처럼 `filepath.SkipDir`을 반환하면 제외된 디렉터리 안의 파일은 `!`로 되살릴 수 없다는 gitignore 규칙도 지켜집니다. 기준 폴더 자신은 판정하지 않고 넘깁니다.
+폴더를 훑을 때는 `WalkDir`을 씁니다. 제외된 파일과 디렉터리에는 `fn`을 부르지 않고 제외된 디렉터리는 읽지도 않으므로, 그 안의 파일은 `!`로 되살릴 수 없다는 gitignore 규칙이 지켜집니다. `root` 자신은 판정하지 않고 항상 `fn`에 넘깁니다. 나머지는 `filepath.WalkDir`과 같습니다. 이름순으로 훑고, 심볼릭 링크를 따라가지 않으며, 읽기 오류의 처리와 `fs.SkipDir`을 이용한 추가 건너뛰기는 `fn`이 정합니다. `.git` 같은 기본 건너뛰기 목록은 없습니다.
 
 ```go
 m, err := ignore.ReadFile(filepath.Join(root, ".mdcignore"))
 if err != nil { return err }
-return filepath.WalkDir(root, func(path string, d fs.DirEntry, err error) error {
-    if err != nil || path == root { return err }
-    rel, err := filepath.Rel(root, path)
-    if err != nil { return err }
-    if m.Match(filepath.ToSlash(rel), d.IsDir()) {
-        if d.IsDir() { return filepath.SkipDir }
-        return nil
-    }
-    // 제외되지 않은 path를 처리합니다.
+return m.WalkDir(root, func(path string, d fs.DirEntry, err error) error {
+    if err != nil { return err } // nil을 반환하면 읽지 못한 폴더를 두고 계속합니다.
+    if d.IsDir() { return nil }
+    // 제외되지 않은 파일 path를 처리합니다.
     return nil
 })
 ```
+
+훑지 않고 얻은 경로 하나를 볼 때는 `m.MatchWithParents("drafts/keep.md", false)`를 씁니다. `drafts/`가 제외되면 그 안의 경로도 제외로 판정해 `WalkDir`과 결과가 같습니다. `Match`는 경로 하나만 보고 부모 디렉터리는 확인하지 않습니다. 두 함수에는 기준 폴더 자신(`.`)을 넘기지 않습니다.
 
 ## 기여자
 
