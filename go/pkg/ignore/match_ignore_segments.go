@@ -1,5 +1,5 @@
 //ff:func feature=parse type=util control=sequence
-//ff:what 경로 단계 목록이 패턴 단계 목록에 맞는지 재귀로 판별 (nil 단계는 **)
+//ff:what 경로 단계 목록이 패턴 단계 목록에 맞는지 판별 (nil 단계는 **, matchDoubleStar에 넘긴다)
 package ignore
 
 // Adapted from github.com/boyter/gocodewalker v1.5.1 go-gitignore (fork of github.com/denormal/go-gitignore), MIT License, Copyright (c) 2016 Denormal Limited.
