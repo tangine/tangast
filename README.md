@@ -32,7 +32,7 @@ package main
 
 import (
     "fmt"
-    "github.com/tangine/tangast/go"
+    "github.com/tangine/tangast/go/pkg/tangast"
 )
 
 func main() {
@@ -44,7 +44,7 @@ func main() {
 
 ## TANGDOWN 소스 분석 동작
 
-TANGDOWN 문서에서 `tangstd/source`를 사용하면 Go 생성기가 `github.com/tangine/tangast/go/source`를 가져옵니다. 공개 진입점은 `Funcs`와 등록된 동작 16개입니다. 내부 구조가 공개되지 않은 결과는 다음 동작에 그대로 전달합니다.
+TANGDOWN 문서에서 `tangstd/source`를 사용하면 Go 생성기가 `github.com/tangine/tangast/go/pkg/source`를 가져옵니다. 공개 진입점은 `Funcs`와 등록된 동작 16개입니다. 내부 구조가 공개되지 않은 결과는 다음 동작에 그대로 전달합니다.
 
 | 동작 | 입력과 처리 방식 |
 | --- | --- |

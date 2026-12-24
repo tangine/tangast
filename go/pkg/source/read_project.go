@@ -5,7 +5,7 @@ package source
 import (
 	"bytes"
 	"fmt"
-	"github.com/tangine/tangast/go"
+	"github.com/tangine/tangast/go/pkg/tangast"
 	"github.com/tangine/tangine/go/pkg/tangine"
 	"os"
 	"path/filepath"

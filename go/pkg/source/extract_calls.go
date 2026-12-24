@@ -3,7 +3,7 @@
 package source
 
 import (
-	"github.com/tangine/tangast/go"
+	"github.com/tangine/tangast/go/pkg/tangast"
 	"go/ast"
 )
 

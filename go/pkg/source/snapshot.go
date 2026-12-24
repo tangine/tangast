@@ -2,7 +2,7 @@
 //ff:what 원본과 태그 측정값
 package source
 
-import "github.com/tangine/tangast/go"
+import "github.com/tangine/tangast/go/pkg/tangast"
 
 type snapshot struct {
 	*tangast.File

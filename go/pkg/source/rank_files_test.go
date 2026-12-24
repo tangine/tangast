@@ -5,7 +5,7 @@ package source
 import (
 	"crypto/sha256"
 	"fmt"
-	"github.com/tangine/tangast/go"
+	"github.com/tangine/tangast/go/pkg/tangast"
 	"testing"
 )
 
