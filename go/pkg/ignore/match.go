@@ -6,9 +6,9 @@ package ignore
 // relative to the folder the ignore file governs; isDir tells whether it names
 // a directory. The last matching pattern wins.
 //
-// Match judges rel alone, not its parent directories; callers must not descend
-// into excluded directories. Do not pass the governed folder itself ("."):
-// patterns such as "*" would match it.
+// Match judges rel alone, not its parent directories; see MatchWithParents and
+// WalkDir. Do not pass the governed folder itself ("."): patterns such as "*"
+// would match it.
 func (m *Matcher) Match(rel string, isDir bool) bool {
 	if m == nil {
 		return false

@@ -3,10 +3,11 @@
 package source
 
 import (
-	"github.com/tangine/tangast/go/pkg/ignore"
-	"os"
+	"io/fs"
 	"path/filepath"
 	"strings"
+
+	"github.com/tangine/tangast/go/pkg/ignore"
 )
 
 // walkFiles recursively walks a directory and returns file paths matching the given extension.
@@ -17,23 +18,17 @@ func walkFiles(root string, extensions []string, matcher *ignore.Matcher) (map[s
 	for _, ext := range extensions {
 		files[ext] = nil
 	}
-	err := filepath.Walk(root, func(path string, info os.FileInfo, err error) error {
+	err := matcher.WalkDir(root, func(path string, d fs.DirEntry, err error) error {
 		if err != nil {
 			return err
 		}
-		if info.Mode()&os.ModeSymlink != 0 {
+		if d.Type()&fs.ModeSymlink != 0 {
 			return nil
 		}
-		if info.IsDir() && info.Name() == "testdata" {
+		if d.IsDir() && d.Name() == "testdata" {
 			return filepath.SkipDir
 		}
-		if isIgnored(root, path, info.IsDir(), matcher) {
-			if info.IsDir() {
-				return filepath.SkipDir
-			}
-			return nil
-		}
-		if info.IsDir() {
+		if d.IsDir() {
 			return nil
 		}
 		for ext := range files {

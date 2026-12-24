@@ -4,11 +4,10 @@
 // Package ignore matches paths against gitignore-format pattern files
 // (git help gitignore, PATTERN FORMAT).
 //
-// [Matcher.Match] judges one path at a time and does not look at its parents.
-// The gitignore rule that nothing inside an excluded directory can be
-// re-included with "!" is the caller's to keep: do not descend into a
-// directory that Match reports as excluded (return [io/fs.SkipDir] from
-// the walk function).
+// [Matcher.WalkDir] walks a folder without entering excluded directories, so
+// nothing inside one can be re-included with "!", as gitignore specifies.
+// [Matcher.MatchWithParents] gives the same answer for a single path, and
+// [Matcher.Match] judges one path without looking at its parents.
 package ignore
 
 // Matcher is a compiled list of gitignore-format patterns. The zero value and
