@@ -1,6 +1,6 @@
 # tangast
 
-[![version](https://img.shields.io/badge/version-v1.0.1-blue)](https://github.com/tangine/tangast/releases)
+[![version](https://img.shields.io/badge/version-v1.0.2-blue)](https://github.com/tangine/tangast/releases)
 
 [filefunc](https://github.com/park-jun-woo/filefunc)에서 분리한 MIT 라이선스의 Go 소스 측정 도구입니다.
 
